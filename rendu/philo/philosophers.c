@@ -1,20 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isprint.c                                       :+:      :+:    :+:   */
+/*   philosophers.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/08/24 19:14:22 by rahmed            #+#    #+#             */
-/*   Updated: 2021/11/18 16:47:56 by rahmed           ###   ########.fr       */
+/*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
+/*   Updated: 2022/01/04 17:14:36 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "philosophers.h"
 
-int	ft_isprint(int c)
+int main(int argc, char **argv)
 {
-	if ((c >= 32) && (c < 127))
-		return (1);
+	
 	return (0);
 }
