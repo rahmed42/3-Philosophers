@@ -6,14 +6,14 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/04 17:13:33 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/05 15:06:44 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	libphilosophers.a
 
-LIBFT_DIR	=	libft
-LIBFT_LIB	=	libft.a
+#LIBFT_DIR	=	libft
+#LIBFT_LIB	=	libft.a
 
 SRCS		=	philosophers.c
 #SRCSB		=
@@ -47,7 +47,7 @@ FSFLAGS		=	-fsanitize=address
 HEADER		=	-I.
 LDFLAGS		=	-L.
 
-TARGET_SRV	=	philosophers
+TARGET_SRV	=	philo
 #TARGET_CLT	=
 
 TXT_RED		=	\033[1;31m
@@ -65,9 +65,9 @@ FANCY_RESET	=	\033[0m
 
 ${NAME}		:	${OBJS}
 				@echo "${TXT_GREEN}"
-				make all -C ${LIBFT_DIR}
+#				make all -C ${LIBFT_DIR}
 				@echo "${TXT_CYAN}"
-				cp ${LIBFT_DIR}/${LIBFT_LIB} ${NAME}
+#				cp ${LIBFT_DIR}/${LIBFT_LIB} ${NAME}
 				@echo "${TXT_YELLOW}"
 				${AR} ${NAME} ${OBJS}
 				make exec
@@ -83,7 +83,7 @@ clean		:
 				${RM} ${OBJS}
 #				${RM} ${OBJSB}
 				@echo "${TXT_GREEN}"
-				make clean -C ${LIBFT_DIR}
+#				make clean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
 fclean		:
@@ -95,7 +95,7 @@ fclean		:
 				@echo "${TXT_MAGENTA}"
 				${RM} ${NAME}
 				@echo "${TXT_GREEN}"
-				make fclean -C ${LIBFT_DIR}
+#				make fclean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
 re			:	fclean all
@@ -133,8 +133,8 @@ norm		:
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ CHECK NORM ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
-				norminette ${LIBFT_DIR}/*.c -R CheckForbiddenSourceHeader
-				norminette ${LIBFT_DIR}/*.h -R CheckDefine
+#				norminette ${LIBFT_DIR}/*.c -R CheckForbiddenSourceHeader
+#				norminette ${LIBFT_DIR}/*.h -R CheckDefine
 				@echo "${TXT_CYAN}"
 				norminette *.c -R CheckForbiddenSourceHeader
 				norminette *.h -R CheckDefine
