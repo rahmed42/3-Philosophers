@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/05 18:19:51 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/08 21:34:50 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,52 @@
 # include <unistd.h>
 # include <sys/time.h>
 # include <pthread.h>
+
+enum	e_state
+{
+	THINKING,
+	EATING,
+	SLEEPING
+};
+
+typedef struct s_philo
+{
+	int				id;
+	int				state;
+	int				left_fork;
+	int				right_fork;
+	int				nb_eats;
+	int				died;
+	struct s_philo	*next;
+	pthread_mutex_t	left_fork_mutex;
+	pthread_mutex_t	right_fork_mutex;
+	pthread_mutex_t	eat_mutex;
+	pthread_t		thread;
+}	t_philo;
+
+typedef struct s_params
+{
+	int	nb_of_philo;
+	int	ms_to_die;
+	int	ms_to_eat;
+	int	ms_to_sleep;
+	int	nb_times_each_eat;
+	int	valid;
+}	t_params;
+
+/*philosophers.c*/
+void		lunch_philo(t_philo *philo, t_params *params);
+int			create_linked_philos(t_philo *philo, t_params *params);
+int			set_args(int argc, char **argv, t_params	*params);
+
+void		test_overtime(t_params	*params); //!test
+
+/*utils.c*/
+void		free_all(t_philo *philo, t_params *params);
+int			atoi_lite(const char *str);
+
+/*timing.c*/
+long long	ft_get_time(void);
+void		ft_wait_timer_ms(long timerms);
 
 #endif
