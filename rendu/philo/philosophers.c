@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/09 16:48:48 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 18:12:35 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,8 @@ void	*routine(t_philo *philo, t_params *params)
 	{
 		if (params->check_eat && (philo->nb_eats >= params->nb_times_each_eat))
 		{
-			printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Philo %d finished after %d eats\n", philo->id, philo->nb_eats); // ! TEST
-			return (NULL);
+			printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Philo %d finished after %d eats - valid = %d\n", philo->id, philo->nb_eats, params->valid); // ! TEST
+			break;
 		}
 		else if (philo->state == THINKING)
 		{
@@ -91,11 +91,9 @@ void	*routine(t_philo *philo, t_params *params)
 int	create_linked_philos(t_philo *philo, t_params *params)
 {
 	int		nb;
-	t_philo	*begin;
 	t_philo	*tmp;
 
 	nb = 1;
-	begin = philo;
 	tmp = philo;
 	while (nb <= params->nb_of_philo)
 	{
@@ -107,11 +105,7 @@ int	create_linked_philos(t_philo *philo, t_params *params)
 		pthread_mutex_init(&tmp->right_fork_mutex, NULL) || \
 		pthread_mutex_init(&tmp->eat_mutex, NULL))
 			return (1);
-		pthread_create(&tmp->thread, NULL, routine(philo, params), philo);
-		pthread_join(tmp->thread, NULL);
-		if (nb == params->nb_of_philo)
-			tmp->next = begin;
-		else
+		if (nb < params->nb_of_philo)
 		{
 			tmp->next = (t_philo *)malloc(sizeof(t_philo));
 			if (!tmp->next)
@@ -119,6 +113,23 @@ int	create_linked_philos(t_philo *philo, t_params *params)
 			memset(tmp->next, 0, sizeof(t_philo));
 			tmp = tmp->next;
 		}
+		else
+		{
+			tmp->next = philo;
+			tmp = philo;
+		}
+		printf("~~tmp id = %d- nb = %d\n", tmp->id, nb);// !test
+		++nb;
+	}
+	nb = 1;
+	while (nb <= params->nb_of_philo)
+	{
+		printf("tmp id = %d- nb = %d\n", tmp->id, nb);// !test
+		//pthread_create(&tmp->thread, NULL, routine(philo, params), philo);
+		printf("THREAD CREATED %d\n", tmp->id);// !test
+		//pthread_join(tmp->thread, NULL);
+		printf("THREAD JOIN %d \n", tmp->id);// !test
+		tmp = tmp->next;
 		++nb;
 	}
 	return (0);
