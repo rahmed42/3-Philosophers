@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/09 15:44:53 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 21:32:24 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_philo
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	right_fork_mutex;
 	pthread_mutex_t	eat_mutex;
-	pthread_t		thread;
+	//pthread_t		thread;
 }	t_philo;
 
 typedef struct s_params
@@ -54,13 +54,17 @@ typedef struct s_params
 	int	nb_times_each_eat;
 	int	valid;
 	int	check_eat;
+
 }	t_params;
+
+//int count = 0; //!test
 
 /*philosophers.c*/
 void		lunch_philo(t_philo *philo, t_params *params);
+int			create_threads(t_philo *philo, t_params *params);
+void		*philo_thread(t_philo *philo, t_params *params);
 int			create_linked_philos(t_philo *philo, t_params *params);
 int			set_args(int argc, char **argv, t_params	*params);
-
 void		test_overtime(t_params	*params); //!test
 
 /*utils.c*/

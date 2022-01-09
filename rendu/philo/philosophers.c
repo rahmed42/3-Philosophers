@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/09 18:12:35 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 21:53:40 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,68 @@ void	lunch_philo(t_philo *philo, t_params *params)
 {
 	if (create_linked_philos(philo, params))
 		return ;
+	if (create_threads(philo, params))
+		return ;
+	while (!philo->died && params->valid);
 }
 
-void	*routine(t_philo *philo, t_params *params)
+int	create_threads(t_philo *philo, t_params *params)
 {
+	pthread_t	*threads;
+	int			i;
+	t_philo		*tmp;
+
+	threads = (pthread_t *)malloc(sizeof(pthread_t) * params->nb_of_philo);
+	if (!threads)
+		return (1);
+	i = 0;
+	tmp = philo;
+	while (i < params->nb_of_philo)
+	{
+		//printf("~~Philo id = %d - i = %d\n", tmp->id, i);// !test
+		if (pthread_create(&threads[i], NULL, (void *)philo_thread, (void *)tmp))
+			return (1);
+		//printf("THREAD CREATED %d - ID %d\n", i, tmp->id);// !test
+
+		//usleep(100);
+		/*
+		if (pthread_join(threads[i], NULL))
+			return (1);
+		printf("THREAD JOIN %d \n", i);// !test
+		*/
+		pthread_detach(threads[i]);
+		i++;
+		tmp = tmp->next;
+	}
+	//free(threads);
+	return (0);
+}
+
+void	*philo_thread(t_philo *philo, t_params *params)
+{
+	(void)params;
+	(void)philo;
+
+	pthread_mutex_lock(&philo->left_fork_mutex);
+	int i = 0;
+	while (i < 3)
+	{
+		printf("~-----T-----~Philo id = %d\n", philo->id);// !test
+		sleep(1);
+		i++;
+	}
+	pthread_mutex_unlock(&philo->left_fork_mutex);
+
+
+
+
+
+/*
 	while (!philo->died && params->valid)
 	{
 		if (params->check_eat && (philo->nb_eats >= params->nb_times_each_eat))
 		{
+			params->valid = 0;
 			printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Philo %d finished after %d eats - valid = %d\n", philo->id, philo->nb_eats, params->valid); // ! TEST
 			break;
 		}
@@ -85,7 +139,9 @@ void	*routine(t_philo *philo, t_params *params)
 			printf("%lldms - Philo %d is thinking\n", ft_get_time(), philo->id);
 		}
 	}
+	*/
 	return (NULL);
+
 }
 
 int	create_linked_philos(t_philo *philo, t_params *params)
@@ -118,18 +174,7 @@ int	create_linked_philos(t_philo *philo, t_params *params)
 			tmp->next = philo;
 			tmp = philo;
 		}
-		printf("~~tmp id = %d- nb = %d\n", tmp->id, nb);// !test
-		++nb;
-	}
-	nb = 1;
-	while (nb <= params->nb_of_philo)
-	{
-		printf("tmp id = %d- nb = %d\n", tmp->id, nb);// !test
-		//pthread_create(&tmp->thread, NULL, routine(philo, params), philo);
-		printf("THREAD CREATED %d\n", tmp->id);// !test
-		//pthread_join(tmp->thread, NULL);
-		printf("THREAD JOIN %d \n", tmp->id);// !test
-		tmp = tmp->next;
+		////printf("~~tmp id = %d- nb = %d\n", tmp->id, nb);// !test
 		++nb;
 	}
 	return (0);
