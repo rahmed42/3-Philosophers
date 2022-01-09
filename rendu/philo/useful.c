@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/08 21:50:12 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 14:59:42 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,17 @@ void	free_all(t_philo *philo, t_params *params)
 	while (philo->id < params->nb_of_philo && params->valid)
 	{
 		tmp = philo->next;
-		pthread_mutex_destroy(&tmp->left_fork_mutex);
-		pthread_mutex_destroy(&tmp->right_fork_mutex);
-		pthread_mutex_destroy(&tmp->eat_mutex);
+		//pthread_mutex_destroy(&tmp->left_fork_mutex);
+		//pthread_mutex_destroy(&tmp->right_fork_mutex);
+		//pthread_mutex_destroy(&tmp->eat_mutex);
 		free(philo);
 		philo = tmp;
 	}
 	if (philo->id == params->nb_of_philo || !params->valid)
 	{
-		pthread_mutex_destroy(&tmp->left_fork_mutex);
-		pthread_mutex_destroy(&tmp->right_fork_mutex);
-		pthread_mutex_destroy(&tmp->eat_mutex);
+		//pthread_mutex_destroy(&tmp->left_fork_mutex);
+		//pthread_mutex_destroy(&tmp->right_fork_mutex);
+		//pthread_mutex_destroy(&tmp->eat_mutex);
 		free(philo);
 		philo = NULL;
 	}

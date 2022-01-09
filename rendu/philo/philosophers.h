@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/08 21:34:50 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 15:44:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,9 @@ typedef struct s_philo
 	int				right_fork;
 	int				nb_eats;
 	int				died;
+	long long		start_time;
+	long long		end_time;
+	int				elapsed_time;
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	right_fork_mutex;
@@ -50,6 +53,7 @@ typedef struct s_params
 	int	ms_to_sleep;
 	int	nb_times_each_eat;
 	int	valid;
+	int	check_eat;
 }	t_params;
 
 /*philosophers.c*/
@@ -65,6 +69,7 @@ int			atoi_lite(const char *str);
 
 /*timing.c*/
 long long	ft_get_time(void);
-void		ft_wait_timer_ms(long timerms);
+long long	elapsed_ms(long long start, long long end);
+int			ft_wait_timer_ms(long timerms);
 
 #endif

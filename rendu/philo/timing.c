@@ -6,12 +6,11 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 11:24:29 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/08 19:18:02 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/09 12:55:23 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
-
 
 long long	ft_get_time(void)
 {
@@ -23,16 +22,22 @@ long long	ft_get_time(void)
 	return (ms);
 }
 
-void	ft_wait_timer_ms(long timerms)
+long long	elapsed_ms(long long start, long long end)
 {
-	long			ms;
-	long			start;
+	return (end - start);
+}
+
+int	ft_wait_timer_ms(long timerms)
+{
+	int			ms;
+	long long	start;
 
 	ms = 0;
 	start = ft_get_time();
 	while (ms < timerms)
 	{
 		usleep(10);
-		ms = ft_get_time() - start;
+		ms = elapsed_ms(start, ft_get_time());
 	}
+	return (ms);
 }

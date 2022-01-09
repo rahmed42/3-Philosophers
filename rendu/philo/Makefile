@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/08 21:55:38 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/09 16:31:10 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,13 +22,13 @@ SRCS		=	philosophers.c \
 
 MSRC		= 	philosophers.c
 
-#CHECKER 	=	checker_Mac
+#CHECKER 	=
 
-NB_PHILOSOPHERS		=	10
-TIME_TO_DIE_MS		=	10000
-TIME_TO_EAT_MS		=	1000
-TIME_TO_SLEEP_MS	=	2000
-NB_EACH_PHILO_EAT	=	5
+NB_PHILOSOPHERS		=	2
+TIME_TO_DIE_MS		=	300
+TIME_TO_EAT_MS		=	10
+TIME_TO_SLEEP_MS	=   10
+NB_EACH_PHILO_EAT	=	2
 
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
 ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
@@ -37,12 +37,12 @@ OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
 
 CC			=	gcc
-THREAD		=	-pthread
+THREAD		=	-lpthread
 RM			=	rm -f
 AR			=	ar rcs
 CFLAGS		=	-Wall -Wextra -Werror
 FSFLAGS		=	-fsanitize=address
-#MACOS12		=	MallocNanoZone=0
+#MACOS12	=	MallocNanoZone=0
 
 HEADER		=	-I.
 LDFLAGS		=	-L.
@@ -64,9 +64,9 @@ FANCY_RESET	=	\033[0m
 				@echo "${FANCY_RESET}"
 
 ${NAME}		:	${OBJS}
-				@echo "${TXT_GREEN}"
+#				@echo "${TXT_GREEN}"
 #				make all -C ${LIBFT_DIR}
-				@echo "${TXT_CYAN}"
+#				@echo "${TXT_CYAN}"
 #				cp ${LIBFT_DIR}/${LIBFT_LIB} ${NAME}
 				@echo "${TXT_YELLOW}"
 				${AR} ${NAME} ${OBJS}
@@ -82,7 +82,7 @@ clean		:
 				@echo "${TXT_RED}"
 				${RM} ${OBJS}
 #				${RM} ${OBJSB}
-				@echo "${TXT_GREEN}"
+#				@echo "${TXT_GREEN}"
 #				make clean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
@@ -94,7 +94,7 @@ fclean		:
 #				${RM} ${OBJSB}
 				@echo "${TXT_MAGENTA}"
 				${RM} ${NAME}
-				@echo "${TXT_GREEN}"
+#				@echo "${TXT_GREEN}"
 #				make fclean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
@@ -123,7 +123,8 @@ exec		:	${NAME}
 				@echo "${TXT_GREEN}"
 #				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 #				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-				${CC} ${THREAD} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
+#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
 				@echo "${FANCY_RESET}"
 
 norm		:
