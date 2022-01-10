@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/09 21:53:40 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/10 15:09:38 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,10 +77,15 @@ void	*philo_thread(t_philo *philo, t_params *params)
 
 	pthread_mutex_lock(&philo->left_fork_mutex);
 	int i = 0;
-	while (i < 3)
+	while (i < 6)
 	{
-		printf("~-----T-----~Philo id = %d\n", philo->id);// !test
+		//printf("~-----T-----~Philo id = %d\n", philo->id);// !test
 		sleep(1);
+		if (i == 2 || i == 5)
+		{
+			philo->nb_eats++;
+			printf("eats = %d, philo ID = %d\n",philo->nb_eats,philo->id);
+		}
 		i++;
 	}
 	pthread_mutex_unlock(&philo->left_fork_mutex);
