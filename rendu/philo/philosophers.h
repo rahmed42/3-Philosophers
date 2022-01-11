@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/09 21:32:24 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/11 18:50:20 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,11 @@ typedef struct s_philo
 	long long		start_time;
 	long long		end_time;
 	int				elapsed_time;
+
+	int				ms_to_die;
+	int				ms_to_eat;
+	int				ms_to_sleep;
+
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	right_fork_mutex;
@@ -67,7 +72,7 @@ int			create_linked_philos(t_philo *philo, t_params *params);
 int			set_args(int argc, char **argv, t_params	*params);
 void		test_overtime(t_params	*params); //!test
 
-/*utils.c*/
+/*useful.c*/
 void		free_all(t_philo *philo, t_params *params);
 int			atoi_lite(const char *str);
 
