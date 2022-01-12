@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/12 17:54:30 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/12 21:14:47 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,14 +24,14 @@ MSRC		= 	philosophers.c
 
 #CHECKER 	=
 
-NB_PHILOSOPHERS		=	6
-TIME_TO_DIE_MS		=	30
-TIME_TO_EAT_MS		=	10
-TIME_TO_SLEEP_MS	=   10
-NB_EACH_PHILO_EAT	=	1
+NB_PHILOSOPHERS		=  	200
+TIME_TO_DIE_MS		=	310
+TIME_TO_EAT_MS		=	200
+TIME_TO_SLEEP_MS	=   100
+NB_EACH_PHILO_EAT	=	7
 
-#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
-ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
+ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
+#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}

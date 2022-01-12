@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/12 17:22:42 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/12 19:55:01 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,11 @@ typedef struct s_philo
 {
 	int				id;
 	int				state;
-	//int				left_fork;
-	//int				right_fork;
-	//int				nb_eats;
 	int				died;
-	long long		start_time;
-	long long		end_time;
+	int				start_time;
+	int				end_time;
 	int				elapsed_time;
+	long long		beginning_time;
 
 	int				ms_to_die;
 	int				ms_to_eat;
@@ -46,28 +44,31 @@ typedef struct s_philo
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	*right_fork_mutex;
-	pthread_mutex_t	nb_eat_mutex;
-	//pthread_t		thread;
+	pthread_mutex_t	eat_mutex;
+	int				nb_eat;
+
+	int				nb_times_each_eat;
+	int				valid;
+	int				check_eat;
 }	t_philo;
 
 typedef struct s_params
 {
-	int	nb_of_philo;
-	int	ms_to_die;
-	int	ms_to_eat;
-	int	ms_to_sleep;
-	int	nb_times_each_eat;
-	int	valid;
-	int	check_eat;
-
+	int			nb_of_philo;
+	int			ms_to_die;
+	int			ms_to_eat;
+	int			ms_to_sleep;
+	int			nb_times_each_eat;
+	int			valid;
+	int			check_eat;
+	long long	beginning_time;
 }	t_params;
-
-//int count = 0; //!test
 
 /*philosophers.c*/
 void		lunch_philo(t_philo *philo, t_params *params);
 int			create_threads(t_philo *philo, t_params *params);
-void		*philo_thread(t_philo *philo, t_params *params);
+void		*dead_thread(void *arg);
+void		*philo_thread(void *arg);
 int			create_linked_philos(t_philo *philo, t_params *params);
 int			set_args(int argc, char **argv, t_params	*params);
 void		test_overtime(t_params	*params); //!test

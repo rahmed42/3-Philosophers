@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/12 18:06:03 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/12 21:20:15 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,55 +24,106 @@ int	main(int argc, char **argv)
 	memset(params, 0, sizeof(t_params));
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(philo, params);
-	free_all(philo, params);
-	system ("leaks -q philo"); //! test
+	//exit(0); //!test
+	//free_all(philo, params); // todo a verif si leaks
+	//system ("leaks -q philo"); //! test
 	return (0);
 }
 
 void	lunch_philo(t_philo *philo, t_params *params)
 {
+	t_philo		*tmp;
+
 	if (create_linked_philos(philo, params))
 		return ;
 	if (create_threads(philo, params))
 		return ;
-	while (!philo->died && params->valid);
+	while (params->valid) // todo a opti avec thread car Dies print plusieurs fois
+	{
+		philo = philo->next;
+		if (philo->died == 1)
+			return ;
+		else if (philo->valid == 0)
+		{
+			tmp = philo;
+			tmp = tmp->next;
+			while (tmp != philo)
+			{
+				if (tmp->valid == 0)
+				{
+					tmp = tmp->next;
+					if (tmp == philo)
+						return ;
+				}
+			}
+		}
+
+	}
 }
 
 int	create_threads(t_philo *philo, t_params *params)
 {
 	pthread_t	*threads;
+	pthread_t	*death;
 	int			i;
 	t_philo		*tmp;
 
+	death = NULL;
 	threads = (pthread_t *)malloc(sizeof(pthread_t) * params->nb_of_philo);
 	if (!threads)
 		return (1);
 	i = 0;
 	tmp = philo;
+	params->beginning_time = ft_get_time();
 	while (i < params->nb_of_philo)
 	{
 		//printf("~~Philo id = %d - i = %d\n", tmp->id, i);// !test
-
+		tmp->beginning_time = params->beginning_time;
+		tmp->nb_times_each_eat = params->nb_times_each_eat;
+		tmp->valid = params->valid;
+		tmp->check_eat = params->check_eat;
 		if (pthread_create(&threads[i], NULL, (void *)philo_thread, (void *)tmp))
+		{
+			free(threads);
 			return (1);
-		//printf("THREAD CREATED %d - ID %d\n", i, tmp->id);// !test
-		//if (pthread_join(threads[i], NULL))
-		//	return (1);
-		//printf("THREAD JOIN %d \n", i);// !test
-		//pthread_detach(threads[i]);
+		}
 		i++;
 		tmp = tmp->next;
 	}
-	//free(threads);
+	/*
+	if (pthread_create(death, NULL, (void *)dead_thread, philo)) //! a faire pour la fin exit
+		return (1);
+	if (pthread_join(*death, NULL))
+		return (1);
+		*/
+	////printf("THREAD JOIN %d \n", i);// !test
+	//free(threads); //TODO Free at end
 	return (0);
 }
-
-void	*philo_thread(t_philo *philo, t_params *params)
+/*
+void	*dead_thread(void *arg)
 {
+	t_philo	*tmp;
+	int		i;
 
-	(void)params;
-	(void)philo;
-	if (philo->id % 2 == 0)
+	i = 0;
+	tmp = (t_philo *)arg;
+	while (1)
+	{
+		if (tmp->died == 1 || tmp->valid == 0)
+			pthread_mutex_lock(&tmp->left_fork_mutex);
+		tmp = tmp->next;
+	}
+	return (NULL);
+}
+*/
+
+void	*philo_thread(void *arg)
+{
+	t_philo		*tmp;
+
+	tmp = (t_philo *)arg;
+	if (tmp->id % 2 == 0)
 		usleep(1000);
 
 	/*
@@ -92,71 +143,67 @@ void	*philo_thread(t_philo *philo, t_params *params)
 */
 
 
-	while (!philo->died)// && params->valid)
+	while (!tmp->died && tmp->valid)
 	{
-/*
-		if (params->check_eat && (philo->nb_eat_mutex >= params->nb_times_each_eat))
+
+		if (tmp->check_eat && (tmp->nb_eat >= tmp->nb_times_each_eat))
 		{
-			params->valid = 0;
-			printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Philo %d finished after %d eats - valid = %d\n", philo->id, philo->nb_eat_mutex, params->valid); // ! TEST
-			break;
+			tmp->valid = 0;
+			printf("~~~~~~~~~~~~Philo %d finished after %d eats - valid = %d\n", tmp->id, tmp->nb_eat, tmp->valid); // ! TEST
 		}
-*/
-
-		if (philo->state == THINKING)
+		else if (tmp->state == THINKING)
 		{
-			philo->state = EATING;
+			tmp->state = EATING;
 
-			philo->end_time = ft_get_time();
-			if (philo->start_time == 0)
-				philo->start_time = philo->end_time;
-			philo->elapsed_time = elapsed_ms(philo->start_time, philo->end_time);
+			tmp->end_time = ft_get_time();
+			if (tmp->start_time == 0)
+				tmp->start_time = tmp->end_time;
+			tmp->elapsed_time = elapsed_ms(tmp->start_time, tmp->end_time);
 
-			pthread_mutex_lock(&philo->left_fork_mutex);
-			printf("%lldms - Philo %d : has taken left fork\n", ft_get_time(), philo->id);
-			pthread_mutex_lock(philo->right_fork_mutex);
-			printf("%lldms - Philo %d : has taken right fork\n", ft_get_time(), philo->id);
-			pthread_mutex_lock(&philo->nb_eat_mutex);
+			pthread_mutex_lock(&tmp->left_fork_mutex);
+			printf("%lldms ~ Philo %d : has taken left fork\n", ft_get_time() - tmp->beginning_time, tmp->id);
+			if (tmp->right_fork_mutex == &tmp->left_fork_mutex)
+				{
+					ft_wait_timer_ms(tmp->ms_to_die);
+					tmp->died = 1;
+					printf("%lldms ~ Philo %d : died (starved %dms overflow)\n", ft_get_time() - tmp->beginning_time, tmp->id, tmp->elapsed_time - tmp->ms_to_die);
+					return (NULL);
+				}
+			pthread_mutex_lock(tmp->right_fork_mutex);
+			printf("%lldms ~ Philo %d : has taken right fork\n", ft_get_time() - tmp->beginning_time, tmp->id);
+			pthread_mutex_lock(&tmp->eat_mutex);
 
-			printf(">>>>>>>>>>>>>>>>>>>>Philo %d starved while %d/%dms\n", philo->id, philo->elapsed_time, philo->ms_to_die); // ! TEST
+			//printf(">>>>>>>>>>>>>>>>>>>>Philo %d starved while %d/%dms\n", tmp->id, tmp->elapsed_time, tmp->ms_to_die); // ! TEST
 
-			if (philo->elapsed_time > philo->ms_to_die)
+			if (tmp->elapsed_time > tmp->ms_to_die)
 			{
-				philo->died = 1;
-				//params->valid = 0;
-				printf("%lldms - Philo %d : died\n", ft_get_time(), philo->id);
-				//printf("Number of eats = %d\n", philo->nb_eat_mutex);
-
-				exit (0); // ! INTERDIT
-				//return (NULL);
+				tmp->died = 1; //TODO : add a thread to check if died or not
+				printf("%lldms ~ Philo %d : died (starved %dms overflow)\n", ft_get_time() - tmp->beginning_time, tmp->id, tmp->elapsed_time - tmp->ms_to_die);
+				//printf("Number of eats = %d\n", tmp->nb_eat); // ! TEST
+				return (NULL);
 			}
 
-			philo->start_time = ft_get_time();
-			printf("%lldms - Philo %d : is eating\n", ft_get_time(), philo->id);
-			ft_wait_timer_ms(philo->ms_to_eat);
-			//philo->nb_eat_mutex++;
-			pthread_mutex_unlock(&philo->nb_eat_mutex);
-			pthread_mutex_unlock(&philo->left_fork_mutex);
-			pthread_mutex_unlock(philo->right_fork_mutex);
-
+			tmp->start_time = ft_get_time();
+			printf("%lldms ~ Philo %d : is eating\n", ft_get_time() - tmp->beginning_time, tmp->id);
+			ft_wait_timer_ms(tmp->ms_to_eat);
+			tmp->nb_eat++;
+			pthread_mutex_unlock(&tmp->eat_mutex);
+			pthread_mutex_unlock(&tmp->left_fork_mutex);
+			pthread_mutex_unlock(tmp->right_fork_mutex);
 		}
-		else if (philo->state == EATING)
+		else if (tmp->state == EATING)
 		{
-			philo->state = SLEEPING;
-			printf("%lldms - Philo %d : is sleeping\n", ft_get_time(), philo->id);
-			ft_wait_timer_ms(philo->ms_to_sleep);
+			tmp->state = SLEEPING;
+			printf("%lldms ~ Philo %d : is sleeping\n", ft_get_time() - tmp->beginning_time, tmp->id);
+			ft_wait_timer_ms(tmp->ms_to_sleep);
 		}
-
-		else if (philo->state == SLEEPING)
+		else if (tmp->state == SLEEPING)
 		{
-			philo->state = THINKING;
-			printf("%lldms - Philo %d : is thinking\n", ft_get_time(), philo->id);
+			tmp->state = THINKING;
+			printf("%lldms ~ Philo %d : is thinking\n", ft_get_time() - tmp->beginning_time, tmp->id);
 		}
-
 	}
-
 	return (NULL);
-
 }
 
 int	create_linked_philos(t_philo *philo, t_params *params)
@@ -170,14 +217,11 @@ int	create_linked_philos(t_philo *philo, t_params *params)
 	{
 		tmp->id = nb;
 		tmp->state = THINKING;
-		//tmp->left_fork_mutex = nb;
-		//tmp->right_fork_mutex = (nb + 1) % params->nb_of_philo;
 		tmp->ms_to_die = params->ms_to_die;
 		tmp->ms_to_eat = params->ms_to_eat;
 		tmp->ms_to_sleep = params->ms_to_sleep;
 		if (pthread_mutex_init(&tmp->left_fork_mutex, NULL) || \
-		pthread_mutex_init(&tmp->nb_eat_mutex, NULL))
-		//pthread_mutex_init(tmp->right_fork_mutex, NULL)
+		pthread_mutex_init(&tmp->eat_mutex, NULL))
 			return (1);
 		if (nb < params->nb_of_philo)
 		{
@@ -192,10 +236,8 @@ int	create_linked_philos(t_philo *philo, t_params *params)
 			tmp->next = philo;
 			tmp = philo;
 		}
-		////printf("~~tmp id = %d- nb = %d\n", tmp->id, nb);// !test
 		++nb;
 	}
-	// TODO Create right fork link FCT
 	tmp = philo;
 	nb = 1;
 	while (nb <= params->nb_of_philo)
@@ -224,7 +266,7 @@ int	set_args(int argc, char **argv, t_params	*params)
 			params->nb_times_each_eat = atoi_lite(argv[5]);
 			params->check_eat = 1;
 		}
-	if ((params->nb_of_philo < 2 || params->ms_to_die <= 0 || \
+	if ((params->nb_of_philo < 1 || params->ms_to_die <= 0 || \
 	params->ms_to_eat <= 0 || params->ms_to_sleep <= 0) || \
 	(params->check_eat && params->nb_times_each_eat <= 0))
 	{
