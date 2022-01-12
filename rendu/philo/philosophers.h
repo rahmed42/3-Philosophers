@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/11 19:44:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/12 17:22:42 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ typedef struct s_philo
 {
 	int				id;
 	int				state;
-	int				left_fork;
-	int				right_fork;
-	int				nb_eats;
+	//int				left_fork;
+	//int				right_fork;
+	//int				nb_eats;
 	int				died;
 	long long		start_time;
 	long long		end_time;
@@ -45,8 +45,8 @@ typedef struct s_philo
 
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
-	pthread_mutex_t	right_fork_mutex;
-	pthread_mutex_t	eat_mutex;
+	pthread_mutex_t	*right_fork_mutex;
+	pthread_mutex_t	nb_eat_mutex;
 	//pthread_t		thread;
 }	t_philo;
 
