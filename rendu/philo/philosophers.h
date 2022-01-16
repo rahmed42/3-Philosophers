@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 19:19:57 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/16 20:45:16 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ enum	e_state
 {
 	THINKING,
 	EATING,
-	SLEEPING,
-	DIEING
+	SLEEPING
 };
 
 enum	e_message

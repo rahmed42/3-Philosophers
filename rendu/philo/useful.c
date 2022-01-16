@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/15 18:10:17 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/16 22:28:46 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,27 @@
 
 void	free_all(t_philo *philo, t_params *params)
 {
-	t_philo	*tmp;
+	t_philo	*nxt;
 	int		i;
 
 	i = 0;
+	nxt = philo;
 	if (philo)
 	{
-		tmp = philo;
-		while (philo && i < params->nb_of_philo)
+		while ((i < params->nb_of_philo) && nxt)
 		{
-			tmp = tmp->next;
-			pthread_mutex_destroy(&philo->left_fork_mutex);
-			//pthread_mutex_destroy(&philo->eat_mutex);
-			free(philo);
-			philo = tmp;
+			pthread_mutex_destroy(&nxt->left_fork_mutex);
+			if (i < params->nb_of_philo - 1)
+				nxt = nxt->next;
 			i++;
 		}
+		free(philo);
 	}
 	if (params)
+	{
+		pthread_mutex_destroy(&params->print_mutex);
 		free(params);
+	}
 }
 
 int	atoi_lite(const char *str)

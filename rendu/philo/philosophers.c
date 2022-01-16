@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 19:32:13 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/16 22:30:58 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,9 @@ int	main(int argc, char **argv)
 	philo = (t_philo *)malloc(sizeof(t_philo));
 	memset(philo, 0, sizeof(t_philo));
 	philo->params = params;
-//printf("Create philo struct at \nparams %p\nphilo0 %p\n", params, philo);//!test
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(params, philo);
-	//exit(0); //!test
-	//free_all(philo, params); // todo a verif si leaks
+	free_all(philo, params);
 	//system ("leaks -q philo"); //! test
 	return (0);
 }
@@ -38,67 +36,18 @@ void	lunch_philo(t_params *params, t_philo *philo)
 		return ;
 	if (create_threads(params, philo))
 		return ;
-	while (params->valid && params->nb_philo_unrested) // todo a opti avec thread car Dies print plusieurs fois
-	{
-		/*
-		nb_philo_unrested = params->nb_of_philo;
-		if (tmp->finish_eating == 1)
-		{
-			started_philo = tmp;
-
-			while (tmp->finish_eating == 1 && started_philo != params->philo)
-			{
-				printf("Philosopher %d/%d is rested\n", tmp->id, nb_philo_unrested);
-				--nb_philo_unrested;
-				tmp = tmp->next;
-			}
-			//if (started_philo == params->philo)
-			//	break ;
-		}
-		else
-			tmp = tmp->next;
-		*/
-		/*
-		philo = philo->next;
-		if (philo->died == 1)
-		{
-			while (philo->next->valid)
-			{
-				philo->valid = 0;
-				philo = philo->next;
-			}
-			params->valid = 0;
-
-		}
-		else if (philo->valid == 0)
-		{
-			tmp = philo;
-			tmp = tmp->next;
-			while (tmp != philo)
-			{
-				if (tmp->valid == 0)
-				{
-					tmp = tmp->next;
-					if (tmp == philo)
-						return ;
-				}
-			}
-
-		}
-		*/
-	}
+	while (1)
+		if (!params->valid || !params->nb_philo_unrested)
+			return ;
 }
 
 int	create_linked_philos(t_params *params, t_philo *philo)
 {
 	int			nb;
-	//t_params	*tmp_params;
 	t_philo		*tmp_philo;
 
-	//tmp_params = params;
 	tmp_philo = philo;
 	nb = 1;
-	//tmp->philo = params->philo;
 	while (nb <= params->nb_of_philo)
 	{
 		tmp_philo->id = nb;
@@ -126,9 +75,7 @@ int	create_linked_philos(t_params *params, t_philo *philo)
 	nb = 1;
 	while (nb <= params->nb_of_philo)
 	{
-		//printf("Next philo struct at \n>>params %p\nphilo%d %p  -> %p\n", params, nb, tmp_philo, tmp_philo->next);//!test
 		tmp_philo->right_fork_mutex = &tmp_philo->next->left_fork_mutex;
-		//tmp->print_mutex = tmp->next->nxtprint_mutex;
 		tmp_philo = tmp_philo->next;
 		++nb;
 	}
@@ -150,7 +97,8 @@ int	create_threads(t_params *params, t_philo *philo)
 			printf("Error creating thread\n");//!test
 			return (1);
 		}
-		usleep(500);
+		pthread_detach(tmp_philo->thread);
+		usleep(1000);
 		tmp_philo = tmp_philo->next;
 		++i;
 	}
@@ -175,15 +123,13 @@ void	*philo_thread(void *arg)
 			tmp->elapsed_time = elapsed;
 			tmp->died = 1;
 			display_log(tmp->params, tmp, DIED);
-			tmp->params->valid = 0;
-			return (NULL);
+			break ;
 		}
 		if (tmp->params->check_eat && (tmp->nb_eat >= tmp->params->nb_times_each_eat))
 		{
 			--tmp->params->nb_philo_unrested;
 			tmp->finish_eating = 1;
-			printf("~~~~~~~~~~~~Philo %d finished after %d eats - valid = %d\n", tmp->id, tmp->nb_eat, tmp->params->valid); // ! TEST
-			return (NULL);
+			break ;
 		}
 		else if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
 		{
@@ -194,16 +140,14 @@ void	*philo_thread(void *arg)
 			{
 				tmp->died = 1;
 				display_log(tmp->params, tmp, DIED);
-				tmp->params->valid = 0;
-				return (NULL);
+				break ;
 			}
 			if (tmp->right_fork_mutex == &tmp->left_fork_mutex)
 			{
 				ft_wait_timer_ms(tmp->params->ms_to_die, tmp);
 				tmp->died = 1;
 				display_log(tmp->params, tmp, DIED);
-				tmp->params->valid = 0;
-				return (NULL);
+				break ;
 			}
 			pthread_mutex_lock(&tmp->left_fork_mutex);
 			display_log(tmp->params, tmp, LFORK);
@@ -227,14 +171,8 @@ void	*philo_thread(void *arg)
 			tmp->state = THINKING;
 			display_log(tmp->params, tmp, THINK);
 		}
-		else if (tmp->state == DIEING || tmp->died)
-		{
-			printf("\033[1;31m   END    Philo %d died\n", tmp->id);
-			return (NULL);
-		}
 	}
 	return (NULL);
-
 }
 
 void display_log(t_params *params, t_philo *philo, int err)
@@ -242,7 +180,7 @@ void display_log(t_params *params, t_philo *philo, int err)
 	t_philo		*tmp;
 
 	tmp = philo;
-	pthread_mutex_lock(&params->print_mutex); //!Ne lock pas entre les threads
+	pthread_mutex_lock(&params->print_mutex);
 	if (params->valid)
 	{
 		if (err == DIED)
@@ -254,14 +192,15 @@ void display_log(t_params *params, t_philo *philo, int err)
 		if (err == EAT)
 			printf("\033[1;32m%lldms ~ Philo %d : is eating\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
 		if (err == SLEEP)
-			printf("\033[0;35m%lldms ~ Philo %d : is sleeping\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
+			printf("\033[0;33m%lldms ~ Philo %d : is sleeping\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
 		if (err == THINK)
-			printf("\033[0;33m%lldms ~ Philo %d : is thinking\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
+			printf("\033[0;35m%lldms ~ Philo %d : is thinking\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
 	}
-	pthread_mutex_unlock(&params->print_mutex);//!Ne lock pas entre les threads
+	if (err == DIED)
+		params->valid = 0;
+	else
+		pthread_mutex_unlock(&params->print_mutex);
 }
-
-
 
 int	set_args(int argc, char **argv, t_params	*params)
 {
