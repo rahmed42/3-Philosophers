@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/12 19:55:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/15 19:25:28 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,18 @@ enum	e_state
 {
 	THINKING,
 	EATING,
-	SLEEPING
+	SLEEPING,
+	DIEING
+};
+
+enum	e_message
+{
+	DIED,
+	LFORK,
+	RFORK,
+	EAT,
+	SLEEP,
+	THINK
 };
 
 typedef struct s_philo
@@ -44,7 +55,9 @@ typedef struct s_philo
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	*right_fork_mutex;
-	pthread_mutex_t	eat_mutex;
+	//pthread_mutex_t	eat_mutex;
+	pthread_mutex_t	print_mutex;
+	//pthread_mutex_t	*nxtprint_mutex;
 	int				nb_eat;
 
 	int				nb_times_each_eat;
@@ -69,6 +82,7 @@ void		lunch_philo(t_philo *philo, t_params *params);
 int			create_threads(t_philo *philo, t_params *params);
 void		*dead_thread(void *arg);
 void		*philo_thread(void *arg);
+void 		display_log(t_philo *philo, int err);
 int			create_linked_philos(t_philo *philo, t_params *params);
 int			set_args(int argc, char **argv, t_params	*params);
 void		test_overtime(t_params	*params); //!test
