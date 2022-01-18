@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 19:01:18 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 21:10:32 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	philo->params = params;
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(params, philo);
-	free_all(philo, params);
+	//free_all(philo, params);
 	//system ("leaks -q philo"); //! test
 	return (0);
 }
@@ -87,6 +87,7 @@ int	create_linked_philos(t_params *params, t_philo *philo)
 		tmp_philo->params = params;
 		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
 		pthread_mutex_init(&params->print_mutex, NULL) || \
+		pthread_mutex_init(&tmp_philo->death_mutex, NULL) || \
 		pthread_mutex_init(&params->global_mutex, NULL))
 			return (1);
 		if (nb < params->nb_of_philo)
@@ -127,34 +128,49 @@ int	create_threads(t_params *params, t_philo *philo)
 	{
 		if (pthread_create(&(tmp_philo->thread), NULL, (void *)&philo_thread, (void *)tmp_philo))
 			return (1);
-		usleep(1000);
+		tmp_philo->start_time = params->beginning_time;
 		tmp_philo = tmp_philo->next;
+		//usleep(1000);
 		++i;
 	}
-	//if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)philo))
-	//	return (1);
+	if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)philo))
+		return (1);
 	return (0);
 }
 
-void	*philo_thread(void *arg)
+void	*death_thread(void *arg)
 {
 	t_philo		*tmp;
 	long long	elapsed;
 
 	tmp = (t_philo *)arg;
-	if (tmp->id % 2 == 0)
-		usleep(1000);
-	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
+	while (1)
 	{
-		if (tmp->start_time == 0)
-			tmp->start_time = ft_get_time();
-		elapsed = elapsed_ms(tmp->start_time, ft_get_time());
+		if (tmp->params->nb_philo_unrested == 0)
+			return (NULL);
+		elapsed	= elapsed_ms(tmp->start_time, ft_get_time());
 		if (elapsed > tmp->params->ms_to_die)
 		{
 			tmp->elapsed_time = elapsed;
 			display_log(tmp->params, tmp, DIED);
 			return (NULL);
 		}
+		usleep(100);
+		tmp = tmp->next;
+	}
+	return (NULL);
+}
+
+void	*philo_thread(void *arg)
+{
+	t_philo		*tmp;
+	// long long	elapsed;
+
+	tmp = (t_philo *)arg;
+	if (tmp->id % 2 == 0)
+		usleep(1000);
+	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
+	{
 		if (tmp->params->check_eat && (tmp->nb_eat >= tmp->params->nb_times_each_eat))
 		{
 			pthread_mutex_lock(&tmp->params->global_mutex);
@@ -163,31 +179,16 @@ void	*philo_thread(void *arg)
 			pthread_mutex_unlock(&tmp->params->global_mutex);
 			return (NULL);
 		}
-		else if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
+		if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
 		{
 			tmp->state = EATING;
-			if (tmp->right_fork_mutex == &tmp->left_fork_mutex)
-			{
-				ft_wait_timer_ms(tmp->params->ms_to_die, tmp);
-				display_log(tmp->params, tmp, DIED);
-				return (NULL);
-			}
 			pthread_mutex_lock(&tmp->left_fork_mutex);
 			display_log(tmp->params, tmp, LFORK);
 			pthread_mutex_lock(tmp->right_fork_mutex);
 			display_log(tmp->params, tmp, RFORK);
-			tmp->end_time = ft_get_time();
-			tmp->elapsed_time = elapsed_ms(tmp->start_time, tmp->end_time);
-			if (tmp->elapsed_time > tmp->params->ms_to_die)
-			{
-				pthread_mutex_unlock(&tmp->left_fork_mutex);
-				pthread_mutex_unlock(tmp->right_fork_mutex);
-				display_log(tmp->params, tmp, DIED);
-				return (NULL);
-			}
 			tmp->start_time = ft_get_time();
 			display_log(tmp->params, tmp, EAT);
-			ft_wait_timer_ms(tmp->params->ms_to_eat, tmp);
+			ft_wait_timer_ms(tmp->params->ms_to_eat);
 			tmp->nb_eat++;
 			pthread_mutex_unlock(&tmp->left_fork_mutex);
 			pthread_mutex_unlock(tmp->right_fork_mutex);
@@ -196,7 +197,7 @@ void	*philo_thread(void *arg)
 		{
 			tmp->state = SLEEPING;
 			display_log(tmp->params, tmp, SLEEP);
-			ft_wait_timer_ms(tmp->params->ms_to_sleep, tmp);
+			ft_wait_timer_ms(tmp->params->ms_to_sleep);
 		}
 		else if (tmp->state == SLEEPING && !tmp->died && tmp->params->valid)
 		{

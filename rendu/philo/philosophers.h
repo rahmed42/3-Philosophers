@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 18:56:46 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 20:22:20 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,14 @@ typedef struct s_philo
 	int				state;
 	int				died;
 	long long		start_time;
-	long long		end_time;
+	// long long		end_time;
 	int				elapsed_time;
+	// int				checked_time;
 	int				finish_eating;
 	struct s_philo	*next;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	*right_fork_mutex;
+	pthread_mutex_t	death_mutex;
 	int				nb_eat;
 	pthread_t		thread;
 	pthread_t		death;
@@ -75,6 +77,7 @@ int			set_args(int argc, char **argv, t_params	*params);
 void		lunch_philo(t_params *params, t_philo *philo);
 int			create_linked_philos(t_params *params, t_philo *philo);
 int			create_threads(t_params *params, t_philo *philo);
+void		*death_thread(void *arg);
 void		*philo_thread(void *arg);
 
 /*threading.c*/
@@ -87,6 +90,6 @@ int			atoi_lite(const char *str);
 /*timing.c*/
 long long	ft_get_time(void);
 long long	elapsed_ms(long long start, long long end);
-int			ft_wait_timer_ms(long timerms, t_philo *philo);
+int			ft_wait_timer_ms(long timerms);
 
 #endif

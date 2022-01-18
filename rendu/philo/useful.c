@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 18:57:16 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 21:10:02 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void display_log(t_params *params, t_philo *philo, int err)
 			ft_get_time() - params->beginning_time, philo->id);
 		if (err == EAT)
 			printf("\033[1;32m%lldms ~ Philo %d : is eating\033[0m\n", \
-			ft_get_time() - params->beginning_time, philo->id);
+			tmp->start_time - params->beginning_time, philo->id);
 		if (err == SLEEP)
 			printf("\033[0;33m%lldms ~ Philo %d : is sleeping\033[0m\n", \
 			ft_get_time() - params->beginning_time, philo->id);
@@ -59,7 +59,7 @@ void	free_all(t_philo *philo, t_params *params)
 	{
 		while ((i < params->nb_of_philo) && nxt)
 		{
-			pthread_mutex_destroy(&nxt->left_fork_mutex);
+			//pthread_mutex_destroy(&nxt->left_fork_mutex);
 			if (i < params->nb_of_philo - 1)
 				nxt = nxt->next;
 			i++;
@@ -68,8 +68,8 @@ void	free_all(t_philo *philo, t_params *params)
 	}
 	if (params)
 	{
-		pthread_mutex_destroy(&params->print_mutex);
-		pthread_mutex_destroy(&params->global_mutex);
+		//pthread_mutex_destroy(&params->print_mutex);
+		//pthread_mutex_destroy(&params->global_mutex);
 		free(params);
 	}
 }
