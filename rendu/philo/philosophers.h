@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 18:03:11 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 18:56:46 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,6 @@ int			create_threads(t_params *params, t_philo *philo);
 void		*philo_thread(void *arg);
 
 /*threading.c*/
-
 
 /*useful.c*/
 void		display_log(t_params *params, t_philo *philo, int err);

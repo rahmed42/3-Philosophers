@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 18:46:58 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 19:01:18 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,8 @@ int	create_threads(t_params *params, t_philo *philo)
 		tmp_philo = tmp_philo->next;
 		++i;
 	}
+	//if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)philo))
+	//	return (1);
 	return (0);
 }
 
