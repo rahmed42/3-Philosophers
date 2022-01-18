@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 17:00:53 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 18:46:58 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,36 @@ int	main(int argc, char **argv)
 	return (0);
 }
 
+int	set_args(int argc, char **argv, t_params	*params)
+{
+	if (argc != 5 && argc != 6)
+	{
+		printf("ARG Error : ./philo <nb_of_philosophers&forks> <ms_to_die> " \
+		"<ms_to_eat> <ms_to_sleep> <[nb_times_each_philosopher_must_eat]>\n");
+		return (0);
+	}
+	params->nb_of_philo = atoi_lite(argv[1]);
+	params->ms_to_die = atoi_lite(argv[2]);
+	params->ms_to_eat = atoi_lite(argv[3]);
+	params->ms_to_sleep = atoi_lite(argv[4]);
+	if (argv[5])
+	{
+		params->nb_times_each_eat = atoi_lite(argv[5]);
+		params->check_eat = 1;
+	}
+	if ((params->nb_of_philo < 1 || params->ms_to_die <= 0 || \
+	params->ms_to_eat <= 0 || params->ms_to_sleep <= 0) || \
+	(argc == 6 && params->nb_times_each_eat <= 0))
+	{
+		printf("ARG Error : ./philo <nb_of_philosophers&forks> <ms_to_die> " \
+		"<ms_to_eat> <ms_to_sleep> <[nb_times_each_philosopher_must_eat]>\n");
+		return (0);
+	}
+	else
+		params->valid = 1;
+	return (1);
+}
+
 void	lunch_philo(t_params *params, t_philo *philo)
 {
 	params->nb_philo_unrested = params->nb_of_philo;
@@ -40,7 +70,7 @@ void	lunch_philo(t_params *params, t_philo *philo)
 		if (!params->valid || !params->nb_philo_unrested)
 			break ;
 	if (params->nb_philo_unrested == 0)
-		printf("\033[1;33mAll philosophers rested\n\033[0m"); // !test
+		printf("\033[1;33m~~~ All philosophers rested ~~~\n\033[0m"); // !test
 }
 
 int	create_linked_philos(t_params *params, t_philo *philo)
@@ -134,13 +164,6 @@ void	*philo_thread(void *arg)
 		else if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
 		{
 			tmp->state = EATING;
-			tmp->end_time = ft_get_time();
-			tmp->elapsed_time = elapsed_ms(tmp->start_time, tmp->end_time);
-			if (tmp->elapsed_time > tmp->params->ms_to_die)
-			{
-				display_log(tmp->params, tmp, DIED);
-				return (NULL);
-			}
 			if (tmp->right_fork_mutex == &tmp->left_fork_mutex)
 			{
 				ft_wait_timer_ms(tmp->params->ms_to_die, tmp);
@@ -151,6 +174,15 @@ void	*philo_thread(void *arg)
 			display_log(tmp->params, tmp, LFORK);
 			pthread_mutex_lock(tmp->right_fork_mutex);
 			display_log(tmp->params, tmp, RFORK);
+			tmp->end_time = ft_get_time();
+			tmp->elapsed_time = elapsed_ms(tmp->start_time, tmp->end_time);
+			if (tmp->elapsed_time > tmp->params->ms_to_die)
+			{
+				pthread_mutex_unlock(&tmp->left_fork_mutex);
+				pthread_mutex_unlock(tmp->right_fork_mutex);
+				display_log(tmp->params, tmp, DIED);
+				return (NULL);
+			}
 			tmp->start_time = ft_get_time();
 			display_log(tmp->params, tmp, EAT);
 			ft_wait_timer_ms(tmp->params->ms_to_eat, tmp);
@@ -171,64 +203,4 @@ void	*philo_thread(void *arg)
 		}
 	}
 	return (NULL);
-}
-
-void display_log(t_params *params, t_philo *philo, int err)
-{
-	t_philo		*tmp;
-
-	tmp = philo;
-	pthread_mutex_lock(&params->print_mutex);
-	if (params->valid)
-	{
-		if (err == DIED)
-			printf("\033[0;41m%lldms ~ Philo %d : died ~starved %dms overflow~\033[0m\n", ft_get_time() - params->beginning_time, philo->id, philo->elapsed_time - params->ms_to_die);
-		if (err == LFORK)
-			printf("\033[1;34m%lldms ~ Philo %d : has taken left fork\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
-		if (err == 	RFORK)
-			printf("\033[0;36m%lldms ~ Philo %d : has taken right fork\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
-		if (err == EAT)
-			printf("\033[1;32m%lldms ~ Philo %d : is eating\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
-		if (err == SLEEP)
-			printf("\033[0;33m%lldms ~ Philo %d : is sleeping\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
-		if (err == THINK)
-			printf("\033[0;35m%lldms ~ Philo %d : is thinking\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
-	}
-	if (err == DIED)
-	{
-		params->valid = 0;
-		philo->died = 1;
-	}
-	else
-		pthread_mutex_unlock(&params->print_mutex);
-}
-
-int	set_args(int argc, char **argv, t_params	*params)
-{
-	if (argc != 5 && argc != 6)
-	{
-		printf("ARG Error : ./philo <nb_of_philosophers&forks> <ms_to_die> " \
-		"<ms_to_eat> <ms_to_sleep> <[nb_times_each_philosopher_must_eat]>\n");
-		return (0);
-	}
-	params->nb_of_philo = atoi_lite(argv[1]);
-	params->ms_to_die = atoi_lite(argv[2]);
-	params->ms_to_eat = atoi_lite(argv[3]);
-	params->ms_to_sleep = atoi_lite(argv[4]);
-	if (argv[5])
-	{
-		params->nb_times_each_eat = atoi_lite(argv[5]);
-		params->check_eat = params->nb_times_each_eat;
-	}
-	if ((params->nb_of_philo < 1 || params->ms_to_die <= 0 || \
-	params->ms_to_eat <= 0 || params->ms_to_sleep <= 0) || \
-	(params->check_eat && params->nb_times_each_eat <= 0))
-	{
-		printf("ARG Error : ./philo <nb_of_philosophers&forks> <ms_to_die> " \
-		"<ms_to_eat> <ms_to_sleep> <[nb_times_each_philosopher_must_eat]>\n");
-		return (0);
-	}
-	else
-		params->valid = 1;
-	return (1);
 }
