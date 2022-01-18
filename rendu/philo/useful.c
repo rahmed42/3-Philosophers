@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 22:28:46 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 16:44:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ void	free_all(t_philo *philo, t_params *params)
 	if (params)
 	{
 		pthread_mutex_destroy(&params->print_mutex);
+		pthread_mutex_destroy(&params->global_mutex);
 		free(params);
 	}
 }

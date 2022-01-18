@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 11:24:29 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 19:27:18 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 16:49:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	ft_wait_timer_ms(long timerms, t_philo *philo)
 			philo->params->valid = 0;
 			return (ms);
 		}
-		usleep(10);
+		usleep(1000);
 		ms = elapsed_ms(start, ft_get_time());
 	}
 	return (ms);

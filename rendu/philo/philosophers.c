@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 22:30:58 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 17:00:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,9 @@ void	lunch_philo(t_params *params, t_philo *philo)
 		return ;
 	while (1)
 		if (!params->valid || !params->nb_philo_unrested)
-			return ;
+			break ;
+	if (params->nb_philo_unrested == 0)
+		printf("\033[1;33mAll philosophers rested\n\033[0m"); // !test
 }
 
 int	create_linked_philos(t_params *params, t_philo *philo)
@@ -54,7 +56,8 @@ int	create_linked_philos(t_params *params, t_philo *philo)
 		tmp_philo->state = THINKING;
 		tmp_philo->params = params;
 		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
-		pthread_mutex_init(&params->print_mutex, NULL))
+		pthread_mutex_init(&params->print_mutex, NULL) || \
+		pthread_mutex_init(&params->global_mutex, NULL))
 			return (1);
 		if (nb < params->nb_of_philo)
 		{
@@ -93,11 +96,7 @@ int	create_threads(t_params *params, t_philo *philo)
 	while (i < params->nb_of_philo)
 	{
 		if (pthread_create(&(tmp_philo->thread), NULL, (void *)&philo_thread, (void *)tmp_philo))
-		{
-			printf("Error creating thread\n");//!test
 			return (1);
-		}
-		pthread_detach(tmp_philo->thread);
 		usleep(1000);
 		tmp_philo = tmp_philo->next;
 		++i;
@@ -121,15 +120,16 @@ void	*philo_thread(void *arg)
 		if (elapsed > tmp->params->ms_to_die)
 		{
 			tmp->elapsed_time = elapsed;
-			tmp->died = 1;
 			display_log(tmp->params, tmp, DIED);
-			break ;
+			return (NULL);
 		}
 		if (tmp->params->check_eat && (tmp->nb_eat >= tmp->params->nb_times_each_eat))
 		{
+			pthread_mutex_lock(&tmp->params->global_mutex);
 			--tmp->params->nb_philo_unrested;
 			tmp->finish_eating = 1;
-			break ;
+			pthread_mutex_unlock(&tmp->params->global_mutex);
+			return (NULL);
 		}
 		else if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
 		{
@@ -138,16 +138,14 @@ void	*philo_thread(void *arg)
 			tmp->elapsed_time = elapsed_ms(tmp->start_time, tmp->end_time);
 			if (tmp->elapsed_time > tmp->params->ms_to_die)
 			{
-				tmp->died = 1;
 				display_log(tmp->params, tmp, DIED);
-				break ;
+				return (NULL);
 			}
 			if (tmp->right_fork_mutex == &tmp->left_fork_mutex)
 			{
 				ft_wait_timer_ms(tmp->params->ms_to_die, tmp);
-				tmp->died = 1;
 				display_log(tmp->params, tmp, DIED);
-				break ;
+				return (NULL);
 			}
 			pthread_mutex_lock(&tmp->left_fork_mutex);
 			display_log(tmp->params, tmp, LFORK);
@@ -197,7 +195,10 @@ void display_log(t_params *params, t_philo *philo, int err)
 			printf("\033[0;35m%lldms ~ Philo %d : is thinking\033[0m\n", ft_get_time() - params->beginning_time, philo->id);
 	}
 	if (err == DIED)
+	{
 		params->valid = 0;
+		philo->died = 1;
+	}
 	else
 		pthread_mutex_unlock(&params->print_mutex);
 }

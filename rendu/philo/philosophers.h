@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/16 20:45:16 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/18 16:43:13 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ typedef struct s_params
 	int				check_eat;
 	long long		beginning_time;
 	pthread_mutex_t	print_mutex;
+	pthread_mutex_t	global_mutex;
 }	t_params;
 
 typedef struct s_philo
