@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/19 15:28:11 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 17:59:28 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ typedef struct s_params
 	int				nb_times_each_eat;
 	int				nb_philo_unrested;
 	int				valid;
+	int 			begin;
 	int				check_eat;
 	long long		beginning_time;
 	pthread_mutex_t	print_mutex;
