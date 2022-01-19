@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/19 21:24:51 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 21:25:19 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,11 @@ void	free_mutexes(t_philo *philo, t_params *params)
 				nxt = nxt->next;
 			i++;
 		}
-		//free(philo);
 	}
 	if (params)
 	{
 		pthread_mutex_destroy(&params->print_mutex);
 		pthread_mutex_destroy(&params->global_mutex);
-		//free(params);
 	}
 }
 
