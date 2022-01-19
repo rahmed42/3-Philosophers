@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 21:10:32 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 17:49:54 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,6 @@ int	create_linked_philos(t_params *params, t_philo *philo)
 		tmp_philo->params = params;
 		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
 		pthread_mutex_init(&params->print_mutex, NULL) || \
-		pthread_mutex_init(&tmp_philo->death_mutex, NULL) || \
 		pthread_mutex_init(&params->global_mutex, NULL))
 			return (1);
 		if (nb < params->nb_of_philo)
@@ -128,9 +127,11 @@ int	create_threads(t_params *params, t_philo *philo)
 	{
 		if (pthread_create(&(tmp_philo->thread), NULL, (void *)&philo_thread, (void *)tmp_philo))
 			return (1);
-		tmp_philo->start_time = params->beginning_time;
-		tmp_philo = tmp_philo->next;
+		tmp_philo->start_time = params->beginning_time; //!test
 		//usleep(1000);
+		//if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)tmp_philo))
+		//	return (1);
+		tmp_philo = tmp_philo->next;
 		++i;
 	}
 	if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)philo))
@@ -148,10 +149,16 @@ void	*death_thread(void *arg)
 	{
 		if (tmp->params->nb_philo_unrested == 0)
 			return (NULL);
+		if (tmp->start_time == 0)
+			tmp->start_time = ft_get_time();
 		elapsed	= elapsed_ms(tmp->start_time, ft_get_time());
+
 		if (elapsed > tmp->params->ms_to_die)
 		{
+			//printf("elapsed ID %d : %lld\n", tmp->id, elapsed); //!test
+			//pthread_mutex_lock(&tmp->params->global_mutex);
 			tmp->elapsed_time = elapsed;
+			//pthread_mutex_unlock(&tmp->params->global_mutex);
 			display_log(tmp->params, tmp, DIED);
 			return (NULL);
 		}

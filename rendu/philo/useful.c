@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 21:10:02 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 17:04:16 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,17 @@ void display_log(t_params *params, t_philo *philo, int err)
 	if (params->valid)
 	{
 		if (err == DIED)
-			printf("\033[1;31m%lldms ~ Philo %d : died\n\033[0;41m~~~ starved %dms overflow ~~~\033[0m\n", ft_get_time() - params->beginning_time, \
-			philo->id, philo->elapsed_time - params->ms_to_die);
+			printf("\033[1;31m%lldms ~ Philo %d : died\n\033[0;41m~~~ starved %dms overflow ~~~\033[0m\n", \
+			ft_get_time() - params->beginning_time, philo->id, philo->elapsed_time - params->ms_to_die);
 		if (err == LFORK)
-			printf("\033[1;34m%lldms ~ Philo %d : has taken a fork\033[0m\n", \
+			printf("\033[1;34m%lldms ~ Philo %d : has taken left fork\033[0m\n", \
 			ft_get_time() - params->beginning_time, philo->id);
 		if (err == RFORK)
-			printf("\033[0;36m%lldms ~ Philo %d : has taken a fork\033[0m\n", \
+			printf("\033[0;36m%lldms ~ Philo %d : has taken right fork\033[0m\n", \
 			ft_get_time() - params->beginning_time, philo->id);
 		if (err == EAT)
-			printf("\033[1;32m%lldms ~ Philo %d : is eating\033[0m\n", \
-			tmp->start_time - params->beginning_time, philo->id);
+			printf("\033[1;32m%lldms ~ Philo %d : is eating (%d)\033[0m\n", \
+			tmp->start_time - params->beginning_time, philo->id, philo->nb_eat + 1);
 		if (err == SLEEP)
 			printf("\033[0;33m%lldms ~ Philo %d : is sleeping\033[0m\n", \
 			ft_get_time() - params->beginning_time, philo->id);

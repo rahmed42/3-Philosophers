@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/18 20:22:20 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 15:28:11 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,19 +57,16 @@ typedef struct s_philo
 	int				id;
 	int				state;
 	int				died;
-	long long		start_time;
-	// long long		end_time;
 	int				elapsed_time;
-	// int				checked_time;
 	int				finish_eating;
-	struct s_philo	*next;
-	pthread_mutex_t	left_fork_mutex;
-	pthread_mutex_t	*right_fork_mutex;
-	pthread_mutex_t	death_mutex;
 	int				nb_eat;
+	long long		start_time;
+	t_params		*params;
 	pthread_t		thread;
 	pthread_t		death;
-	t_params		*params;
+	pthread_mutex_t	left_fork_mutex;
+	pthread_mutex_t	*right_fork_mutex;
+	struct s_philo	*next;
 }	t_philo;
 
 /*philosophers.c*/

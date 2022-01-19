@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/18 21:14:57 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/19 17:31:04 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,7 +28,7 @@ NB_PHILOSOPHERS		=  	4
 TIME_TO_DIE_MS		=	410
 TIME_TO_EAT_MS		=	200
 TIME_TO_SLEEP_MS	=   200
-NB_EACH_PHILO_EAT	=	5
+NB_EACH_PHILO_EAT	=	3
 
 ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
