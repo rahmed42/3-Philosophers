@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/19 21:13:27 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 21:24:44 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	philo->params = params;
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(params, philo);
-	//free_all(philo, params);
+	free_mutexes(philo, params);
 	//system ("leaks -q philo"); //! test
 	return (0);
 }
@@ -122,25 +122,20 @@ int	create_threads(t_params *params, t_philo *philo)
 
 	i = 0;
 	tmp_philo = philo;
-	////params->beginning_time = ft_get_time();
 	while (i < params->nb_of_philo)
 	{
 		if (pthread_create(&(tmp_philo->thread), NULL, (void *)&philo_thread, (void *)tmp_philo))
 			return (1);
-		////tmp_philo->start_time = params->beginning_time; //!test
 		if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)tmp_philo))
 			return (1);
-		//usleep(1000);
 		tmp_philo = tmp_philo->next;
 		++i;
 	}
-	//if (pthread_create(&(tmp_philo->death), NULL, (void *)&death_thread, (void *)philo))
-	//	return (1);
 	params->begin = 1;
 	params->beginning_time = ft_get_time();
 	while (params->begin < params->nb_of_philo)
 		params->begin += 2;
-	usleep(2000);
+	usleep(1000);
 	params->begin = 0;
 	while (params->begin < params->nb_of_philo)
 		params->begin += 2;
@@ -159,7 +154,7 @@ void	*death_thread(void *arg)
 			return (NULL);
 		if (tmp->start_time)
 		{
-			elapsed	= elapsed_ms(tmp->start_time, ft_get_time());
+			elapsed = elapsed_ms(tmp->start_time, ft_get_time());
 			if (elapsed > tmp->params->ms_to_die)
 			{
 				pthread_mutex_lock(&tmp->params->global_mutex);
@@ -169,7 +164,7 @@ void	*death_thread(void *arg)
 				return (NULL);
 			}
 		}
-		usleep(100);
+		usleep(1000);
 	}
 	return (NULL);
 }
@@ -220,7 +215,6 @@ void	*philo_thread(void *arg)
 			tmp->state = THINKING;
 			display_log(tmp->params, tmp, THINK);
 		}
-		//usleep(1000);
 	}
 	return (NULL);
 }

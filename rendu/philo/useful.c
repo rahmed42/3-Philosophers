@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/19 19:45:14 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/19 21:24:51 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void display_log(t_params *params, t_philo *philo, int err)
 		pthread_mutex_unlock(&params->print_mutex);
 }
 
-void	free_all(t_philo *philo, t_params *params)
+void	free_mutexes(t_philo *philo, t_params *params)
 {
 	t_philo	*nxt;
 	int		i;
@@ -59,18 +59,18 @@ void	free_all(t_philo *philo, t_params *params)
 	{
 		while ((i < params->nb_of_philo) && nxt)
 		{
-			//pthread_mutex_destroy(&nxt->left_fork_mutex);
+			pthread_mutex_destroy(&nxt->left_fork_mutex);
 			if (i < params->nb_of_philo - 1)
 				nxt = nxt->next;
 			i++;
 		}
-		free(philo);
+		//free(philo);
 	}
 	if (params)
 	{
-		//pthread_mutex_destroy(&params->print_mutex);
-		//pthread_mutex_destroy(&params->global_mutex);
-		free(params);
+		pthread_mutex_destroy(&params->print_mutex);
+		pthread_mutex_destroy(&params->global_mutex);
+		//free(params);
 	}
 }
 
