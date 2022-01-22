@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/19 21:24:56 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 14:44:11 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,11 +74,13 @@ typedef struct s_philo
 int			set_args(int argc, char **argv, t_params	*params);
 void		lunch_philo(t_params *params, t_philo *philo);
 int			create_linked_philos(t_params *params, t_philo *philo);
+int			init_philo(t_params *params, t_philo *philo, \
+t_philo *tmp_philo, int *nb);
+
+/*threading.c*/
 int			create_threads(t_params *params, t_philo *philo);
 void		*death_thread(void *arg);
 void		*philo_thread(void *arg);
-
-/*threading.c*/
 
 /*useful.c*/
 void		display_log(t_params *params, t_philo *philo, int err);

@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/19 21:23:09 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/22 14:10:05 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,10 +24,10 @@ MSRC		= 	philosophers.c
 
 #CHECKER 	=
 
-NB_PHILOSOPHERS		=   10
-TIME_TO_DIE_MS		=	200
-TIME_TO_EAT_MS		=	60
-TIME_TO_SLEEP_MS	=   60
+NB_PHILOSOPHERS		=   4
+TIME_TO_DIE_MS		=	410
+TIME_TO_EAT_MS		=	200
+TIME_TO_SLEEP_MS	=   200
 NB_EACH_PHILO_EAT	=	100
 
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
