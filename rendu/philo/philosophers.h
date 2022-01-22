@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 14:44:11 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 21:22:55 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ enum	e_message
 	RFORK,
 	EAT,
 	SLEEP,
-	THINK
+	THINK,
+	ARG
 };
 
 typedef struct s_params
@@ -46,9 +47,9 @@ typedef struct s_params
 	int				nb_times_each_eat;
 	int				nb_philo_unrested;
 	int				valid;
-	int 			begin;
+	int				begin;
 	int				check_eat;
-	long long		beginning_time;
+	long long		top_time;
 	pthread_mutex_t	print_mutex;
 	pthread_mutex_t	global_mutex;
 }	t_params;
@@ -70,24 +71,22 @@ typedef struct s_philo
 	struct s_philo	*next;
 }	t_philo;
 
-/*philosophers.c*/
-int			set_args(int argc, char **argv, t_params	*params);
 void		lunch_philo(t_params *params, t_philo *philo);
 int			create_linked_philos(t_params *params, t_philo *philo);
 int			init_philo(t_params *params, t_philo *philo, \
-t_philo *tmp_philo, int *nb);
-
-/*threading.c*/
+t_philo *tmp_philo, int nb);
 int			create_threads(t_params *params, t_philo *philo);
 void		*death_thread(void *arg);
 void		*philo_thread(void *arg);
-
-/*useful.c*/
+int			check_rested_philo(t_philo *tmp);
+void		thinking_state(t_philo *tmp);
+void		eating_state(t_philo *tmp);
+void		sleeping_state(t_philo *tmp);
 void		display_log(t_params *params, t_philo *philo, int err);
+void		print_message(t_params *params, t_philo *philo, int err);
+int			set_args(int argc, char **argv, t_params	*params);
 void		free_mutexes(t_philo *philo, t_params *params);
 int			atoi_lite(const char *str);
-
-/*timing.c*/
 long long	ft_get_time(void);
 long long	elapsed_ms(long long start, long long end);
 int			ft_wait_timer_ms(long timerms);

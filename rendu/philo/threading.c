@@ -6,11 +6,40 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 14:46:56 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 21:29:32 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
+
+int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int nb)
+{
+	while (nb <= params->nb_of_philo)
+	{
+		tmp_philo->id = nb;
+		tmp_philo->state = THINKING;
+		tmp_philo->params = params;
+		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
+		pthread_mutex_init(&params->print_mutex, NULL) || \
+		pthread_mutex_init(&params->global_mutex, NULL))
+			return (1);
+		if (nb < params->nb_of_philo)
+		{
+			tmp_philo->next = (t_philo *)malloc(sizeof(t_philo));
+			if (!tmp_philo->next)
+				return (1);
+			memset(tmp_philo->next, 0, sizeof(t_philo));
+			tmp_philo = tmp_philo->next;
+		}
+		else
+		{
+			tmp_philo->next = philo;
+			tmp_philo = philo;
+		}
+		++nb;
+	}
+	return (0);
+}
 
 int	create_threads(t_params *params, t_philo *philo)
 {
@@ -31,7 +60,7 @@ int	create_threads(t_params *params, t_philo *philo)
 		++i;
 	}
 	params->begin = 1;
-	params->beginning_time = ft_get_time();
+	params->top_time = ft_get_time();
 	while (params->begin < params->nb_of_philo)
 		params->begin += 2;
 	usleep(1000);
@@ -81,40 +110,14 @@ void	*philo_thread(void *arg)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
-		if (tmp->params->check_eat && \
-		(tmp->nb_eat >= tmp->params->nb_times_each_eat))
-		{
-			pthread_mutex_lock(&tmp->params->global_mutex);
-			--tmp->params->nb_philo_unrested;
-			tmp->finish_eating = 1;
-			pthread_mutex_unlock(&tmp->params->global_mutex);
+		if (check_rested_philo(tmp))
 			return (NULL);
-		}
 		if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
-		{
-			tmp->state = EATING;
-			pthread_mutex_lock(&tmp->left_fork_mutex);
-			display_log(tmp->params, tmp, LFORK);
-			pthread_mutex_lock(tmp->right_fork_mutex);
-			display_log(tmp->params, tmp, RFORK);
-			tmp->start_time = ft_get_time();
-			display_log(tmp->params, tmp, EAT);
-			ft_wait_timer_ms(tmp->params->ms_to_eat);
-			tmp->nb_eat++;
-			pthread_mutex_unlock(&tmp->left_fork_mutex);
-			pthread_mutex_unlock(tmp->right_fork_mutex);
-		}
+			thinking_state(tmp);
 		else if (tmp->state == EATING && !tmp->died && tmp->params->valid)
-		{
-			tmp->state = SLEEPING;
-			display_log(tmp->params, tmp, SLEEP);
-			ft_wait_timer_ms(tmp->params->ms_to_sleep);
-		}
+			eating_state(tmp);
 		else if (tmp->state == SLEEPING && !tmp->died && tmp->params->valid)
-		{
-			tmp->state = THINKING;
-			display_log(tmp->params, tmp, THINK);
-		}
+			sleeping_state(tmp);
 	}
 	return (NULL);
 }
