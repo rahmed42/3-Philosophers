@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 21:22:55 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 22:14:48 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ typedef struct s_params
 	int				nb_times_each_eat;
 	int				nb_philo_unrested;
 	int				valid;
-	int				begin;
 	int				check_eat;
 	long long		top_time;
 	pthread_mutex_t	print_mutex;
@@ -76,6 +75,7 @@ int			create_linked_philos(t_params *params, t_philo *philo);
 int			init_philo(t_params *params, t_philo *philo, \
 t_philo *tmp_philo, int nb);
 int			create_threads(t_params *params, t_philo *philo);
+int			starting_threads(t_params *params, t_philo *tmp_philo, int i);
 void		*death_thread(void *arg);
 void		*philo_thread(void *arg);
 int			check_rested_philo(t_philo *tmp);

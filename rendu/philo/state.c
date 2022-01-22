@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/22 21:20:18 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 21:21:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 23:02:56 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	check_rested_philo(t_philo *tmp)
 	return (0);
 }
 
-void	thinking_state(t_philo *tmp)
+void	eating_state(t_philo *tmp)
 {
 	tmp->state = EATING;
 	pthread_mutex_lock(&tmp->left_fork_mutex);
@@ -41,14 +41,14 @@ void	thinking_state(t_philo *tmp)
 	pthread_mutex_unlock(tmp->right_fork_mutex);
 }
 
-void	eating_state(t_philo *tmp)
+void	sleeping_state(t_philo *tmp)
 {
 	tmp->state = SLEEPING;
 	display_log(tmp->params, tmp, SLEEP);
 	ft_wait_timer_ms(tmp->params->ms_to_sleep);
 }
 
-void	sleeping_state(t_philo *tmp)
+void	thinking_state(t_philo *tmp)
 {
 	tmp->state = THINKING;
 	display_log(tmp->params, tmp, THINK);

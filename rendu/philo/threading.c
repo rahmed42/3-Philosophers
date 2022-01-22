@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 21:29:32 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/22 23:24:02 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,18 @@ int	create_threads(t_params *params, t_philo *philo)
 
 	i = 0;
 	tmp_philo = philo;
+	if (starting_threads(params, tmp_philo, i))
+		return (1);
+	usleep(1000);
+	i = 1;
+	tmp_philo = philo->next;
+	if (starting_threads(params, tmp_philo, i))
+		return (1);
+	return (0);
+}
+
+int	starting_threads(t_params *params, t_philo *tmp_philo, int i)
+{
 	while (i < params->nb_of_philo)
 	{
 		if (pthread_create(&(tmp_philo->thread), NULL, \
@@ -56,17 +68,10 @@ int	create_threads(t_params *params, t_philo *philo)
 		if (pthread_create(&(tmp_philo->death), NULL, \
 		(void *)&death_thread, (void *)tmp_philo))
 			return (1);
-		tmp_philo = tmp_philo->next;
-		++i;
+		usleep(500);
+		tmp_philo = tmp_philo->next->next;
+		i += 2;
 	}
-	params->begin = 1;
-	params->top_time = ft_get_time();
-	while (params->begin < params->nb_of_philo)
-		params->begin += 2;
-	usleep(1000);
-	params->begin = 0;
-	while (params->begin < params->nb_of_philo)
-		params->begin += 2;
 	return (0);
 }
 
@@ -78,7 +83,7 @@ void	*death_thread(void *arg)
 	tmp = (t_philo *)arg;
 	while (1)
 	{
-		if (tmp->params->nb_philo_unrested == 0)
+		if ((tmp->params->nb_philo_unrested == 0) || tmp->finish_eating)
 			return (NULL);
 		if (tmp->start_time)
 		{
@@ -102,22 +107,22 @@ void	*philo_thread(void *arg)
 	t_philo		*tmp;
 
 	tmp = (t_philo *)arg;
-	while (tmp->params->begin < tmp->id)
-		usleep(1000);
 	if (tmp->id % 2 == 0)
-		usleep(1000);
+		usleep(500);
+	if (!tmp->params->top_time)
+		tmp->params->top_time = ft_get_time();
 	if (!tmp->start_time)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
 		if (check_rested_philo(tmp))
 			return (NULL);
-		if (tmp->state == THINKING && !tmp->died && tmp->params->valid)
-			thinking_state(tmp);
-		else if (tmp->state == EATING && !tmp->died && tmp->params->valid)
+		if (tmp->state == THINKING)
 			eating_state(tmp);
-		else if (tmp->state == SLEEPING && !tmp->died && tmp->params->valid)
+		else if (tmp->state == EATING)
 			sleeping_state(tmp);
+		else if (tmp->state == SLEEPING)
+			thinking_state(tmp);
 	}
 	return (NULL);
 }

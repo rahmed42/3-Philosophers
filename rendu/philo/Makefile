@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/22 21:28:26 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/22 23:29:44 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,11 +26,11 @@ MSRC		= 	philosophers.c
 
 #CHECKER 	=
 
-NB_PHILOSOPHERS		=   200
-TIME_TO_DIE_MS		=	800
+NB_PHILOSOPHERS		=	200
+TIME_TO_DIE_MS		=	3500
 TIME_TO_EAT_MS		=	60
-TIME_TO_SLEEP_MS	=   60
-NB_EACH_PHILO_EAT	=	3
+TIME_TO_SLEEP_MS	=	60
+NB_EACH_PHILO_EAT	=	20
 
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
 ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
@@ -131,8 +131,8 @@ exec		:	${NAME}
 				@echo "${TXT_GREEN}"
 #				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 #				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-#				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
-				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
+				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
+#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
 				@echo "${FANCY_RESET}"
 
 norm		:
