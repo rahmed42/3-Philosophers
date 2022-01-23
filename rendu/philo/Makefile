@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/23 18:50:02 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/23 19:25:54 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -96,13 +96,8 @@ test		:
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~   TEST    ~~~~~~~~~~"
 				@echo "${TXT_RED}"
-#				./${TARGET_SRV}
-#				@echo "${TXT_BLUE}"
 				@echo "${FANCY_RESET}"
 				./${TARGET_SRV} ${ARG}
-#				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
-#				./${TARGET_SRV} ${ARG} | wc -l
-#				./${TARGET_SRV} ${ARG} | cat -e
 				@echo "${FANCY_RESET}"
 
 #macos12		:	${MACOS12}
@@ -111,8 +106,6 @@ exec		:	${NAME}
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
-#				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
 #				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
 				@echo "${FANCY_RESET}"
@@ -120,9 +113,6 @@ exec		:	${NAME}
 norm		:
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ CHECK NORM ~~~~~~~~~~"
-				@echo "${TXT_GREEN}"
-#				norminette ${LIBFT_DIR}/*.c -R CheckForbiddenSourceHeader
-#				norminette ${LIBFT_DIR}/*.h -R CheckDefine
 				@echo "${TXT_CYAN}"
 				norminette *.c -R CheckForbiddenSourceHeader
 				norminette *.h -R CheckDefine
@@ -133,7 +123,6 @@ flush		:	fclean
 				@echo "\n~~~~~~~~~~ Extra-CLEANING  ~~~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${TARGET_SRV}
-#				${RM} ${TARGET_CLT}
 				${RM} .DS_STORE
 				${RM} *.out
 				${RM} *.a
