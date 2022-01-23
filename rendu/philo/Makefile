@@ -6,37 +6,30 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/23 16:39:45 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/23 18:50:02 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	libphilosophers.a
-
-#LIBFT_DIR	=	libft
-#LIBFT_LIB	=	libft.a
 
 SRCS		=	philosophers.c \
 				timing.c \
 				useful.c \
 				threading.c \
 				state.c
-#SRCSB		=
 
 MSRC		= 	philosophers.c
 
-#CHECKER 	=
-
-NB_PHILOSOPHERS		=	10
-TIME_TO_DIE_MS		=	4010
-TIME_TO_EAT_MS		=	2000
-TIME_TO_SLEEP_MS	=	2000
+NB_PHILOSOPHERS		=	4
+TIME_TO_DIE_MS		=	410
+TIME_TO_EAT_MS		=	200
+TIME_TO_SLEEP_MS	=	200
 NB_EACH_PHILO_EAT	=	100
 
 ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
 
 OBJS		=	${SRCS:.c=.o}
-#OBJSB		=	${SRCSB:.c=.o}
 
 CC			=	gcc
 THREAD		=	-lpthread
@@ -44,13 +37,11 @@ RM			=	rm -f
 AR			=	ar rcs
 CFLAGS		=	-Wall -Wextra -Werror
 FSFLAGS		=	-fsanitize=address
-#MACOS12	=	MallocNanoZone=0
 
 HEADER		=	-I.
 LDFLAGS		=	-L.
 
 TARGET_SRV	=	philo
-#TARGET_CLT	=
 
 TXT_RED		=	\033[1;31m
 TXT_GREEN	=	\033[1;32m
@@ -72,10 +63,6 @@ FANCY_RESET	=	\033[0m
 				@echo "${FANCY_RESET}"
 
 ${NAME}		:	${OBJS}
-#				@echo "${TXT_GREEN}"
-#				make all -C ${LIBFT_DIR}
-#				@echo "${TXT_CYAN}"
-#				cp ${LIBFT_DIR}/${LIBFT_LIB} ${NAME}
 				@echo "${TXT_YELLOW}"
 				${AR} ${NAME} ${OBJS}
 				make exec
@@ -89,9 +76,6 @@ clean		:
 				@echo "\n~~~~~~~~~~ CLEAN ~~~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${OBJS}
-#				${RM} ${OBJSB}
-#				@echo "${TXT_GREEN}"
-#				make clean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
 fclean		:
@@ -99,11 +83,8 @@ fclean		:
 				@echo "\n~~~~~~~~~~ FCLEAN ~~~~~~~~~~"
 				@echo "${TXT_RED}"
 				${RM} ${OBJS}
-#				${RM} ${OBJSB}
 				@echo "${TXT_MAGENTA}"
 				${RM} ${NAME}
-#				@echo "${TXT_GREEN}"
-#				make fclean -C ${LIBFT_DIR}
 				@echo "$(FANCY_RESET)"
 
 re			:	fclean all
