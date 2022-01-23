@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/23 19:25:29 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/23 19:28:37 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -95,12 +95,8 @@ test		:
 				make all
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~   TEST    ~~~~~~~~~~"
-				@echo "${TXT_RED}"
-				@echo "${TXT_BLUE}"
-				./${TARGET_SRV} ${ARG}
 				@echo "${FANCY_RESET}"
-
-#macos12		:	${MACOS12}
+				./${TARGET_SRV} ${ARG}
 
 exec		:	${NAME}
 				@echo "${TXT_YELLOW}"
