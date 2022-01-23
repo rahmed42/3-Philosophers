@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 21:24:58 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/23 13:10:41 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,25 +43,25 @@ void	print_message(t_params *params, t_philo *philo, int err)
 {
 	if (err == DIED)
 	{
-		printf("\033[1;31m%lldms ~ Philo %d : died\n\033[0m\n", \
+		printf("\033[1;31m%lld\t%d\tdied\n", \
 		ft_get_time() - params->top_time, philo->id);
 		printf("\033[0;41m~~~ starved %dms overflow ~~~\033[0m\n", \
 		philo->elapsed_time - params->ms_to_die);
 	}
 	if (err == LFORK)
-		printf("\033[1;34m%lldms ~ Philo %d : has taken left fork\033[0m\n", \
+		printf("%lld\t%d\thas taken left fork\n", \
 		ft_get_time() - params->top_time, philo->id);
 	if (err == RFORK)
-		printf("\033[0;36m%lldms ~ Philo %d : has taken right fork\033[0m\n", \
+		printf("%lld\t%d\thas taken right fork\n", \
 		ft_get_time() - params->top_time, philo->id);
 	if (err == EAT)
-		printf("\033[1;32m%lldms ~ Philo %d : is eating (%d)\033[0m\n", \
+		printf("\033[1;32m%lld\t%d\tis eating (%d)\033[0m\n", \
 		philo->start_time - params->top_time, philo->id, philo->nb_eat + 1);
 	if (err == SLEEP)
-		printf("\033[0;33m%lldms ~ Philo %d : is sleeping\033[0m\n", \
+		printf("%lld\t%d\tis sleeping\n", \
 		ft_get_time() - params->top_time, philo->id);
 	if (err == THINK)
-		printf("\033[0;35m%lldms ~ Philo %d : is thinking\033[0m\n", \
+		printf("%lld\t%d\tis thinking\n", \
 		ft_get_time() - params->top_time, philo->id);
 	if (err == ARG)
 		printf("ARG Error : ./philo <nb_of_philosophers&forks> <ms_to_die> " \

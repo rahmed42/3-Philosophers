@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 11:24:29 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 19:57:33 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/23 12:12:11 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	ft_wait_timer_ms(long timerms)
 	start = ft_get_time();
 	while (ms < timerms)
 	{
-		usleep(100);
+		usleep(500);
 		ms = elapsed_ms(start, ft_get_time());
 	}
 	return (ms);

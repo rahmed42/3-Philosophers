@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 23:24:02 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/23 16:40:40 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	create_threads(t_params *params, t_philo *philo)
 	tmp_philo = philo;
 	if (starting_threads(params, tmp_philo, i))
 		return (1);
-	usleep(1000);
+	usleep(2000);
 	i = 1;
 	tmp_philo = philo->next;
 	if (starting_threads(params, tmp_philo, i))
@@ -65,12 +65,14 @@ int	starting_threads(t_params *params, t_philo *tmp_philo, int i)
 		if (pthread_create(&(tmp_philo->thread), NULL, \
 		(void *)&philo_thread, (void *)tmp_philo))
 			return (1);
+		pthread_detach(tmp_philo->thread);
 		if (pthread_create(&(tmp_philo->death), NULL, \
 		(void *)&death_thread, (void *)tmp_philo))
 			return (1);
+		pthread_detach(tmp_philo->death);
+		i += 2;
 		usleep(500);
 		tmp_philo = tmp_philo->next->next;
-		i += 2;
 	}
 	return (0);
 }
@@ -107,14 +109,14 @@ void	*philo_thread(void *arg)
 	t_philo		*tmp;
 
 	tmp = (t_philo *)arg;
-	if (tmp->id % 2 == 0)
-		usleep(500);
 	if (!tmp->params->top_time)
 		tmp->params->top_time = ft_get_time();
 	if (!tmp->start_time)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
+		if (tmp->id % 2 == 0)
+			usleep(500);
 		if (check_rested_philo(tmp))
 			return (NULL);
 		if (tmp->state == THINKING)

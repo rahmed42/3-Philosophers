@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/22 23:29:44 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/23 16:39:45 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,14 +26,14 @@ MSRC		= 	philosophers.c
 
 #CHECKER 	=
 
-NB_PHILOSOPHERS		=	200
-TIME_TO_DIE_MS		=	3500
-TIME_TO_EAT_MS		=	60
-TIME_TO_SLEEP_MS	=	60
-NB_EACH_PHILO_EAT	=	20
+NB_PHILOSOPHERS		=	10
+TIME_TO_DIE_MS		=	4010
+TIME_TO_EAT_MS		=	2000
+TIME_TO_SLEEP_MS	=	2000
+NB_EACH_PHILO_EAT	=	100
 
-#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
-ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
+ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
+#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -116,7 +116,8 @@ test		:
 				@echo "\n~~~~~~~~~~   TEST    ~~~~~~~~~~"
 				@echo "${TXT_RED}"
 #				./${TARGET_SRV}
-				@echo "${TXT_BLUE}"
+#				@echo "${TXT_BLUE}"
+				@echo "${FANCY_RESET}"
 				./${TARGET_SRV} ${ARG}
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
 #				./${TARGET_SRV} ${ARG} | wc -l
