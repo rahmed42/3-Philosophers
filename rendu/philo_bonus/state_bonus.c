@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/22 21:20:18 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/23 19:14:26 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/24 22:33:35 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ int	check_rested_philo(t_philo *tmp)
 	if (tmp->params->check_eat && \
 	(tmp->nb_eat >= tmp->params->nb_times_each_eat))
 	{
-		pthread_mutex_lock(&tmp->params->global_mutex);
+		sem_wait(tmp->params->sem_global);
 		--tmp->params->nb_philo_unrested;
 		tmp->finish_eating = 1;
-		pthread_mutex_unlock(&tmp->params->global_mutex);
+		sem_post(tmp->params->sem_global);
 		return (1);
 	}
 	return (0);
@@ -29,16 +29,16 @@ int	check_rested_philo(t_philo *tmp)
 void	eating_state(t_philo *tmp)
 {
 	tmp->state = EATING;
-	pthread_mutex_lock(&tmp->left_fork_mutex);
+	sem_wait(tmp->params->sem_forks);
 	display_log(tmp->params, tmp, LFORK);
-	pthread_mutex_lock(tmp->right_fork_mutex);
+	sem_wait(tmp->params->sem_forks);
 	display_log(tmp->params, tmp, RFORK);
 	tmp->start_time = ft_get_time();
 	display_log(tmp->params, tmp, EAT);
 	ft_wait_timer_ms(tmp->params->ms_to_eat);
 	tmp->nb_eat++;
-	pthread_mutex_unlock(&tmp->left_fork_mutex);
-	pthread_mutex_unlock(tmp->right_fork_mutex);
+	sem_post(tmp->params->sem_forks);
+	sem_post(tmp->params->sem_forks);
 }
 
 void	sleeping_state(t_philo *tmp)

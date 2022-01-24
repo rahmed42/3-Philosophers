@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/23 19:14:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/24 23:43:28 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,9 @@ int	main(int argc, char **argv)
 	philo->params = params;
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(params, philo);
-	free_mutexes(philo, params);
+	sem_unlink("PRINT");
+	sem_unlink("GLOBAL");
+	free_semaphores(philo, params);
 	return (0);
 }
 
@@ -33,6 +35,9 @@ void	lunch_philo(t_params *params, t_philo *philo)
 	params->nb_philo_unrested = params->nb_of_philo;
 	if (create_linked_philos(params, philo))
 		return ;
+
+	// TODO add fork
+
 	if (create_threads(params, philo))
 		return ;
 	while (1)
@@ -51,12 +56,11 @@ int	create_linked_philos(t_params *params, t_philo *philo)
 	nb = 1;
 	if (init_philo(params, philo, tmp_philo, nb))
 		return (1);
-	tmp_philo = philo;
-	while (nb <= params->nb_of_philo)
-	{
-		tmp_philo->right_fork_mutex = &tmp_philo->next->left_fork_mutex;
-		tmp_philo = tmp_philo->next;
-		++nb;
-	}
+	params->sem_forks = sem_open("FORK", O_CREAT, \
+	S_IRUSR | S_IWUSR, params->nb_of_philo);
+	params->sem_global = sem_open("GLOBAL", O_CREAT, \
+	S_IRUSR | S_IWUSR, 1);
+	params->sem_print = sem_open("PRINT", O_CREAT, \
+	S_IRUSR | S_IWUSR, 1);
 	return (0);
 }

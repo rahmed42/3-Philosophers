@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/23 19:28:37 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/24 21:18:29 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ NAME		=	libphilosophers.a
 SRCS		=	philosophers_bonus.c \
 				timing_bonus.c \
 				useful_bonus.c \
-				threading_bonus.c \
+				process_bonus.c \
 				state_bonus.c
 
 MSRC		= 	philosophers_bonus.c
@@ -26,8 +26,8 @@ TIME_TO_EAT_MS		=	200
 TIME_TO_SLEEP_MS	=	200
 NB_EACH_PHILO_EAT	=	20
 
-#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
-ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
+ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
+#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
 
 OBJS		=	${SRCS:.c=.o}
 

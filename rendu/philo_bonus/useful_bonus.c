@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/23 19:14:36 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/24 23:19:03 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	display_log(t_params *params, t_philo *philo, int err)
 {
-	pthread_mutex_lock(&params->print_mutex);
+	sem_wait(params->sem_print);
 	if (params->valid)
 	{
 		if (err == DIED)
@@ -36,7 +36,7 @@ void	display_log(t_params *params, t_philo *philo, int err)
 		philo->died = 1;
 	}
 	else
-		pthread_mutex_unlock(&params->print_mutex);
+		sem_post(params->sem_print);
 }
 
 void	print_message(t_params *params, t_philo *philo, int err)
@@ -96,7 +96,7 @@ int	set_args(int argc, char **argv, t_params *params)
 	return (1);
 }
 
-void	free_mutexes(t_philo *philo, t_params *params)
+void	free_semaphores(t_philo *philo, t_params *params)
 {
 	t_philo	*nxt;
 	int		i;
@@ -105,19 +105,19 @@ void	free_mutexes(t_philo *philo, t_params *params)
 	nxt = philo;
 	if (philo)
 	{
-		while ((i < params->nb_of_philo) && nxt)
+		while (i < params->nb_of_philo)
 		{
-			pthread_mutex_destroy(&nxt->left_fork_mutex);
-			if (i < params->nb_of_philo - 1)
-				nxt = nxt->next;
+			kill(nxt->ch_pid, SIGKILL);
+			nxt = nxt->next;
 			i++;
 		}
 		free(philo);
 	}
 	if (params)
 	{
-		pthread_mutex_destroy(&params->print_mutex);
-		pthread_mutex_destroy(&params->global_mutex);
+		sem_close(params->sem_print);
+		sem_close(params->sem_global);
+		sem_close(params->sem_forks);
 		free(params);
 	}
 }
