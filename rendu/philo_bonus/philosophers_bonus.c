@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/24 23:43:28 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/25 19:38:20 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	main(int argc, char **argv)
 	philo->params = params;
 	if (philo && params && set_args(argc, argv, params))
 		lunch_philo(params, philo);
+	printf("END OF PHILO !!! --------\n"); //! test
 	sem_unlink("PRINT");
 	sem_unlink("GLOBAL");
 	free_semaphores(philo, params);
@@ -36,13 +37,24 @@ void	lunch_philo(t_params *params, t_philo *philo)
 	if (create_linked_philos(params, philo))
 		return ;
 
-	// TODO add fork
+
+
+	philo->pid = getpid();// ! test
+	printf("~~~~~~~~~ TEST 1st PID = %d\n", philo->pid); //! test
+	// TODO add fork + remove linked list join sem eat and die
+
+	philo->pid = fork();
+	printf("~~~~~~~~~ PID = %d\n", philo->pid); //! test
+
+
+
+
 
 	if (create_threads(params, philo))
 		return ;
 	while (1)
-		if (!params->valid || !params->nb_philo_unrested)
-			break ;
+		 if (!params->valid || !params->nb_philo_unrested)
+		 	break ;
 	if (params->nb_philo_unrested == 0)
 		printf("\033[1;33m~~~ All philosophers rested ~~~\n\033[0m");
 }

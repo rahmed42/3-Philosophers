@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/24 23:19:03 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/25 17:14:45 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ void	free_semaphores(t_philo *philo, t_params *params)
 	{
 		while (i < params->nb_of_philo)
 		{
-			kill(nxt->ch_pid, SIGKILL);
+			kill(nxt->pid, SIGKILL);
 			nxt = nxt->next;
 			i++;
 		}
