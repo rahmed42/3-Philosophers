@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/22 23:28:39 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/26 21:38:47 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,19 +44,19 @@ void	lunch_philo(t_params *params, t_philo *philo)
 
 int	create_linked_philos(t_params *params, t_philo *philo)
 {
-	int			nb;
+	int			id;
 	t_philo		*tmp_philo;
 
 	tmp_philo = philo;
-	nb = 1;
-	if (init_philo(params, philo, tmp_philo, nb))
+	id = 1;
+	if (init_philo(params, philo, tmp_philo, id))
 		return (1);
 	tmp_philo = philo;
-	while (nb <= params->nb_of_philo)
+	while (id <= params->nb_of_philo)
 	{
 		tmp_philo->right_fork_mutex = &tmp_philo->next->left_fork_mutex;
 		tmp_philo = tmp_philo->next;
-		++nb;
+		++id;
 	}
 	return (0);
 }

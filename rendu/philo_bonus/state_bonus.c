@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/22 21:20:18 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/24 22:33:35 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/27 00:02:39 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@ int	check_rested_philo(t_philo *tmp)
 	if (tmp->params->check_eat && \
 	(tmp->nb_eat >= tmp->params->nb_times_each_eat))
 	{
-		sem_wait(tmp->params->sem_global);
-		--tmp->params->nb_philo_unrested;
+		// sem_wait(tmp->params->sem_global);
+		// --tmp->params->nb_philo_unrested;
+		// printf("%d unrested\n", tmp->params->nb_philo_unrested); // test
 		tmp->finish_eating = 1;
-		sem_post(tmp->params->sem_global);
+		// sem_post(tmp->params->sem_global);
 		return (1);
 	}
 	return (0);

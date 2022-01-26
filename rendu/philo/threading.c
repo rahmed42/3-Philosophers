@@ -6,24 +6,24 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/23 16:40:40 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/26 21:38:05 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int nb)
+int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int id)
 {
-	while (nb <= params->nb_of_philo)
+	while (id <= params->nb_of_philo)
 	{
-		tmp_philo->id = nb;
+		tmp_philo->id = id;
 		tmp_philo->state = THINKING;
 		tmp_philo->params = params;
 		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
 		pthread_mutex_init(&params->print_mutex, NULL) || \
 		pthread_mutex_init(&params->global_mutex, NULL))
 			return (1);
-		if (nb < params->nb_of_philo)
+		if (id < params->nb_of_philo)
 		{
 			tmp_philo->next = (t_philo *)malloc(sizeof(t_philo));
 			if (!tmp_philo->next)
@@ -36,7 +36,7 @@ int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int nb)
 			tmp_philo->next = philo;
 			tmp_philo = philo;
 		}
-		++nb;
+		++id;
 	}
 	return (0);
 }

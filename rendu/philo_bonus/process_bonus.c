@@ -6,66 +6,18 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/24 23:32:42 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/27 00:25:14 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers_bonus.h"
 
-int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int nb)
+int	create_threads(t_philo *philo)
 {
-	while (nb <= params->nb_of_philo)
-	{
-		tmp_philo->id = nb;
-		tmp_philo->state = THINKING;
-		tmp_philo->params = params;
-		if (nb < params->nb_of_philo)
-		{
-			tmp_philo->next = (t_philo *)malloc(sizeof(t_philo));
-			if (!tmp_philo->next)
-				return (1);
-			memset(tmp_philo->next, 0, sizeof(t_philo));
-			tmp_philo = tmp_philo->next;
-		}
-		else
-		{
-			tmp_philo->next = philo;
-			tmp_philo = philo;
-		}
-		++nb;
-	}
-	return (0);
-}
-
-int	create_threads(t_params *params, t_philo *philo)
-{
-	t_philo		*tmp_philo;
-	int			i;
-
-	i = 0;
-	tmp_philo = philo;
-	if (starting_threads(params, tmp_philo, i))
+	if (pthread_create(&(philo->death), NULL, \
+	(void *)&death_thread, (void *)philo))
 		return (1);
-	usleep(2000);
-	i = 1;
-	tmp_philo = philo->next;
-	if (starting_threads(params, tmp_philo, i))
-		return (1);
-	return (0);
-}
-
-int	starting_threads(t_params *params, t_philo *tmp_philo, int i)
-{
-	while (i < params->nb_of_philo)
-	{
-		if (pthread_create(&(tmp_philo->death), NULL, \
-		(void *)&death_thread, (void *)tmp_philo))
-			return (1);
-		pthread_detach(tmp_philo->death);
-		i += 2;
-		usleep(500);
-		tmp_philo = tmp_philo->next->next;
-	}
+	pthread_detach(philo->death);
 	return (0);
 }
 
@@ -77,23 +29,28 @@ void	*death_thread(void *arg)
 	tmp = (t_philo *)arg;
 	while (1)
 	{
-		if ((tmp->params->nb_philo_unrested == 0) || tmp->finish_eating)
-			break ;
+		// if ((tmp->params->nb_philo_unrested == 0) || tmp->finish_eating) // non vu unrested
+		// 	exit(0);
 		if (tmp->start_time)
 		{
 			elapsed = elapsed_ms(tmp->start_time, ft_get_time());
 			if (elapsed > tmp->params->ms_to_die)
 			{
-				sem_wait(tmp->params->sem_global);
+				// sem_wait(tmp->params->sem_global);
 				tmp->elapsed_time = elapsed;
-				sem_post(tmp->params->sem_global);
+				// sem_post(tmp->params->sem_global);
 				display_log(tmp->params, tmp, DIED);
-				break ;
+				exit(1);
 			}
 		}
 		usleep(1000);
 	}
-	sem_unlink("FORK");
+	// if (!tmp->params->valid || !tmp->params->nb_philo_unrested) // unrested non vue ...
+	// {
+	// 	sem_unlink("/print");
+	// 	sem_unlink("/global");
+	// }
+	// sem_unlink("/fork");
 	return (NULL);
 }
 
@@ -102,14 +59,14 @@ void	*philo_process(void *arg)
 	t_philo		*tmp;
 
 	tmp = (t_philo *)arg;
-	if (!tmp->params->top_time)
-		tmp->params->top_time = ft_get_time();
+	if (tmp->id > (tmp->params->nb_of_philo / 2))
+	  	usleep(tmp->params->ms_to_eat * 100);
+	// if (!tmp->params->top_time)
+	// 	tmp->params->top_time = ft_get_time();
 	if (!tmp->start_time)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
-		if (tmp->id % 2 == 0)
-			usleep(500);
 		if (check_rested_philo(tmp))
 			break ;
 		if (tmp->state == THINKING)
@@ -119,6 +76,6 @@ void	*philo_process(void *arg)
 		else if (tmp->state == SLEEPING)
 			thinking_state(tmp);
 	}
-	sem_unlink("FORK");
+	sem_unlink("/fork");
 	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/24 23:36:19 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/27 00:46:36 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ typedef struct s_params
 	int				check_eat;
 	long long		top_time;
 	sem_t			*sem_print;
-	sem_t			*sem_global;
+	// sem_t			*sem_global;
 	sem_t			*sem_forks;
 }	t_params;
 
@@ -69,15 +69,15 @@ typedef struct s_philo
 	t_params		*params;
 	// pthread_t		thread;
 	pthread_t		death;
-	struct s_philo	*next;
+	// struct s_philo	*next;
 }	t_philo;
 
 void		lunch_philo(t_params *params, t_philo *philo);
-int			create_linked_philos(t_params *params, t_philo *philo);
-int			init_philo(t_params *params, t_philo *philo, \
-t_philo *tmp_philo, int nb);
-int			create_threads(t_params *params, t_philo *philo);
-int			starting_threads(t_params *params, t_philo *tmp_philo, int i);
+void		create_philos(t_params *params, t_philo *philo);
+// int			init_philo(t_params *params, t_philo *philo, \
+// t_philo *tmp_philo, int nb);
+int			create_threads(t_philo *philo);
+// int			starting_threads(t_params *params, t_philo *tmp_philo, int i);
 void		*death_thread(void *arg);
 void		*philo_process(void *arg);
 int			check_rested_philo(t_philo *tmp);

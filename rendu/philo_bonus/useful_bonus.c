@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/25 17:14:45 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/27 00:17:12 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 void	display_log(t_params *params, t_philo *philo, int err)
 {
+	int i;
+
+	i = 0;
 	sem_wait(params->sem_print);
 	if (params->valid)
 	{
@@ -34,8 +37,14 @@ void	display_log(t_params *params, t_philo *philo, int err)
 	{
 		params->valid = 0;
 		philo->died = 1;
+		// while (i < params->nb_of_philo)
+		// {
+		// 	sem_wait(params->sem_forks);
+		// 	i++;
+		// }
+		//exit(0);
 	}
-	else
+//	else
 		sem_post(params->sem_print);
 }
 
@@ -98,25 +107,15 @@ int	set_args(int argc, char **argv, t_params *params)
 
 void	free_semaphores(t_philo *philo, t_params *params)
 {
-	t_philo	*nxt;
-	int		i;
-
-	i = 0;
-	nxt = philo;
 	if (philo)
 	{
-		while (i < params->nb_of_philo)
-		{
-			kill(nxt->pid, SIGKILL);
-			nxt = nxt->next;
-			i++;
-		}
+		kill(philo->pid, SIGKILL);
 		free(philo);
 	}
 	if (params)
 	{
 		sem_close(params->sem_print);
-		sem_close(params->sem_global);
+		// sem_close(params->sem_global);
 		sem_close(params->sem_forks);
 		free(params);
 	}
