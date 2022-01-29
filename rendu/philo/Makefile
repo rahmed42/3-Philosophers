@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/25 17:42:51 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/29 18:18:19 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -103,7 +103,6 @@ exec		:	${NAME}
 				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
 				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
-#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV} ${THREAD}
 				@echo "${FANCY_RESET}"
 
 norm		:

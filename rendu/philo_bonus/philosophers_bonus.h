@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/27 00:46:36 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/29 18:49:56 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,19 +47,19 @@ typedef struct s_params
 	int				ms_to_eat;
 	int				ms_to_sleep;
 	int				nb_times_each_eat;
-	int				nb_philo_unrested;
+	// int				nb_philo_unrested;
 	int				valid;
 	int				check_eat;
 	long long		top_time;
 	sem_t			*sem_print;
-	// sem_t			*sem_global;
+	sem_t			*sem_global;
 	sem_t			*sem_forks;
 }	t_params;
 
 typedef struct s_philo
 {
 	int				id;
-	pid_t			pid;
+	// int				pid;
 	int				state;
 	int				died;
 	int				elapsed_time;
@@ -72,7 +72,7 @@ typedef struct s_philo
 	// struct s_philo	*next;
 }	t_philo;
 
-void		lunch_philo(t_params *params, t_philo *philo);
+void		launch_philo(t_params *params, t_philo *philo);
 void		create_philos(t_params *params, t_philo *philo);
 // int			init_philo(t_params *params, t_philo *philo, \
 // t_philo *tmp_philo, int nb);
