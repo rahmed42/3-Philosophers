@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/29 18:35:51 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/29 20:39:04 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 void	display_log(t_params *params, t_philo *philo, int err)
 {
+	int i;
+
+	i = 0;
 	sem_wait(params->sem_print);
 	if (params->valid)
 	{
@@ -34,6 +37,13 @@ void	display_log(t_params *params, t_philo *philo, int err)
 	{
 		params->valid = 0;
 		philo->died = 1;
+		// while (i < params->nb_of_philo)
+		// {
+			// sem_close(params->sem_forks);
+			// printf("\033[1;33m--- take fork id%d\033[0m\n", philo->id); // !
+			// i++;
+		// }
+		sem_post(params->sem_global);
 	}
 	else
 		sem_post(params->sem_print);

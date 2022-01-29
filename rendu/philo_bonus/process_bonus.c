@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/29 18:54:39 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/29 21:37:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,18 @@ void	*death_thread(void *arg)
 	tmp = (t_philo *)arg;
 	while (1)
 	{
-		if (tmp->finish_eating)
-			exit(0);
+		// if (tmp->finish_eating)
+		// 	exit(0);
 		if (tmp->start_time)
 		{
 			elapsed = elapsed_ms(tmp->start_time, ft_get_time());
 			if (elapsed > tmp->params->ms_to_die)
 			{
 				tmp->elapsed_time = elapsed;
+
 				display_log(tmp->params, tmp, DIED);
+				// printf("\033[1;31m%d\tdied\n", tmp->id); //!test
+				// return (NULL);
 				exit(1);
 			}
 		}
@@ -64,5 +67,7 @@ void	*philo_process(void *arg)
 		else if (tmp->state == SLEEPING)
 			thinking_state(tmp);
 	}
+	sem_post(tmp->params->sem_global);
+	// printf("\033[1;33m~~~~AFTER process ID = %d\033[0m\n", tmp->id); // !
 	return (NULL);
 }

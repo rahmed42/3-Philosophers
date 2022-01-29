@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/29 18:51:18 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/29 21:38:26 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,14 @@ void	launch_philo(t_params *params, t_philo *philo)
 {
 	int		i;
 	pid_t	*pid;
-
+//todo : add sem to eat and die  /// Mandatory add eat and die mutex protect
 	i = 0;
-	pid = malloc(sizeof(pid_t) * params->nb_of_philo); // to free
+	pid = malloc(sizeof(pid_t) * params->nb_of_philo); // ! to free
 	params->top_time = ft_get_time();
-	while (i < (params->nb_of_philo / 2))
+	while (i < params->nb_of_philo)
 	{
+		if (i == (params->nb_of_philo / 2))
+			usleep(params->ms_to_eat / 2);
 		philo->id++;
 		pid[i] = fork();
 		if (pid[i] == -1)
@@ -67,34 +69,24 @@ void	launch_philo(t_params *params, t_philo *philo)
 		{
 			if (create_threads(philo))
 				return ;
+			// printf("\033[1;35m~~~~~~Boot philo %d\033[0m\n", philo->id); // !
 			philo_process(philo);
+			// printf("\033[1;31m~~~~~~END philo %d\033[0m\n", philo->id); // !
 			exit(0);
 		}
 		i++;
 	}
-	usleep(100);
+	i = 0;
+	sem_wait(params->sem_global);
+	// printf("\033[1;31m~~~~SEM GLOBAL UNLOCKED\033[0m\n"); // !
 	while (i < params->nb_of_philo)
 	{
-		if (pid[i] != 0)
-		{
-			philo->id++;
-			pid[i] = fork();
-			if (pid[i] == -1)
-				return ;
-			if (pid[i] == 0)
-			{
-				if (create_threads(philo))
-					return ;
-				philo_process(philo);
-				exit(0);
-			}
-		}
-		i++;
+		if (waitpid(pid[i], NULL, WNOHANG) == 0)
+			i++;
+		else
+			break ;
+		if (i == params->nb_of_philo)
+			i = 0;
 	}
-	// i = 0;
-	// while (i < params->nb_of_philo)
-	// {
-		waitpid(pid[i], NULL, 0);
-	// 	i++;
-	// }
+	// printf("\033[1;31m~~~~AFTER WAITPID\033[0m\n"); // !
 }
