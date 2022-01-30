@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 20:42:03 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 21:43:30 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ void	wait_processes(t_params *params)
 				i++;
 		}
 	}
+	if (i == params->nb_of_philo)
+		printf("\033[1;33m~~~ All philosophers rested ~~~\n\033[0m");
 }
 
 void	sem_eat_die_name(t_philo *tmp, int type)
