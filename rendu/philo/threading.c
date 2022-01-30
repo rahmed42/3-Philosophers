@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 21:04:54 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 21:27:04 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,8 +115,6 @@ void	*philo_thread(void *arg)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
-		if (tmp->id % 2 == 0)
-			usleep(500);
 		if (check_rested_philo(tmp))
 			return (NULL);
 		if (tmp->state == THINKING)

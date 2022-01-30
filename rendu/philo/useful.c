@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/08 14:12:17 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 20:58:29 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 21:25:58 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,18 +102,20 @@ void	free_mutexes(t_philo *philo, t_params *params)
 	int		i;
 
 	i = 0;
-	nxt = philo;
+	usleep(params->ms_to_sleep * 1000);
 	if (philo)
 	{
-		while ((i < params->nb_of_philo) && nxt)
+		while ((i < params->nb_of_philo) && philo)
 		{
-			pthread_mutex_destroy(&nxt->left_fork_mutex);
-			pthread_mutex_destroy(&nxt->eat_die_mutex);
-			if (i < params->nb_of_philo - 1)
-				nxt = nxt->next;
-			i++;
+			pthread_mutex_destroy(&philo->left_fork_mutex);
+			pthread_mutex_destroy(&philo->eat_die_mutex);
+			if (i++ < params->nb_of_philo - 1)
+				nxt = philo->next;
+			else
+				nxt = NULL;
+			free(philo);
+			philo = nxt;
 		}
-		free(philo);
 	}
 	if (params)
 	{
