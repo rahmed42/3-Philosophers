@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:03:54 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/26 21:38:17 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 21:03:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ typedef struct s_philo
 	t_params		*params;
 	pthread_t		thread;
 	pthread_t		death;
+	pthread_mutex_t	eat_die_mutex;
 	pthread_mutex_t	left_fork_mutex;
 	pthread_mutex_t	*right_fork_mutex;
 	struct s_philo	*next;
@@ -72,7 +73,7 @@ typedef struct s_philo
 
 void		lunch_philo(t_params *params, t_philo *philo);
 int			create_linked_philos(t_params *params, t_philo *philo);
-int			init_philo(t_params *params, t_philo *philo, \
+int			init_philo(t_params *params, t_philo *start, \
 t_philo *tmp_philo, int id);
 int			create_threads(t_params *params, t_philo *philo);
 int			starting_threads(t_params *params, t_philo *tmp_philo, int i);

@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/22 21:20:18 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/25 17:40:20 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 20:55:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,11 @@ void	eating_state(t_philo *tmp)
 	pthread_mutex_lock(tmp->right_fork_mutex);
 	display_log(tmp->params, tmp, RFORK);
 	tmp->start_time = ft_get_time();
+	pthread_mutex_lock(&tmp->eat_die_mutex);
 	display_log(tmp->params, tmp, EAT);
 	ft_wait_timer_ms(tmp->params->ms_to_eat);
 	tmp->nb_eat++;
+	pthread_mutex_unlock(&tmp->eat_die_mutex);
 	pthread_mutex_unlock(&tmp->left_fork_mutex);
 	pthread_mutex_unlock(tmp->right_fork_mutex);
 }

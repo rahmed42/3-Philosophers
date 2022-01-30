@@ -6,13 +6,13 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/26 21:38:05 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 21:04:54 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int id)
+int	init_philo(t_params *params, t_philo *start, t_philo *tmp_philo, int id)
 {
 	while (id <= params->nb_of_philo)
 	{
@@ -20,10 +20,11 @@ int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int id)
 		tmp_philo->state = THINKING;
 		tmp_philo->params = params;
 		if (pthread_mutex_init(&tmp_philo->left_fork_mutex, NULL) || \
+		pthread_mutex_init(&tmp_philo->eat_die_mutex, NULL) || \
 		pthread_mutex_init(&params->print_mutex, NULL) || \
 		pthread_mutex_init(&params->global_mutex, NULL))
 			return (1);
-		if (id < params->nb_of_philo)
+		if (id++ < params->nb_of_philo)
 		{
 			tmp_philo->next = (t_philo *)malloc(sizeof(t_philo));
 			if (!tmp_philo->next)
@@ -33,10 +34,9 @@ int	init_philo(t_params *params, t_philo *philo, t_philo *tmp_philo, int id)
 		}
 		else
 		{
-			tmp_philo->next = philo;
-			tmp_philo = philo;
+			tmp_philo->next = start;
+			tmp_philo = start;
 		}
-		++id;
 	}
 	return (0);
 }
@@ -92,10 +92,10 @@ void	*death_thread(void *arg)
 			elapsed = elapsed_ms(tmp->start_time, ft_get_time());
 			if (elapsed > tmp->params->ms_to_die)
 			{
-				pthread_mutex_lock(&tmp->params->global_mutex);
 				tmp->elapsed_time = elapsed;
-				pthread_mutex_unlock(&tmp->params->global_mutex);
+				pthread_mutex_lock(&tmp->eat_die_mutex);
 				display_log(tmp->params, tmp, DIED);
+				pthread_mutex_unlock(&tmp->eat_die_mutex);
 				return (NULL);
 			}
 		}

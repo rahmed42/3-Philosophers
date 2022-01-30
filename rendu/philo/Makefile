@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/29 18:18:19 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/30 21:00:44 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,8 +26,8 @@ TIME_TO_EAT_MS		=	200
 TIME_TO_SLEEP_MS	=	200
 NB_EACH_PHILO_EAT	=	100
 
-ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
-#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
+#ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
+ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
 
 OBJS		=	${SRCS:.c=.o}
 
@@ -108,7 +108,7 @@ exec		:	${NAME}
 norm		:
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ CHECK NORM ~~~~~~~~~~"
-				@echo "${TXT_CYAN}"
+				@echo "${TXT_GREEN}"
 				norminette *.c -R CheckForbiddenSourceHeader
 				norminette *.h -R CheckDefine
 				@echo "${FANCY_RESET}"

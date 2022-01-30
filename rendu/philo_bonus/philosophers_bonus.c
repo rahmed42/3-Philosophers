@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 19:19:49 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 20:42:03 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,6 @@ int	main(int argc, char **argv)
 		launch_philo(params, philo, pid);
 	}
 	free_semaphores(philo, params, pid);
-	printf("%d pid main\n", getpid()); // test
-	system("leaks philo_bonus"); // test
 	return (0);
 }
 
@@ -53,7 +51,6 @@ void	launch_philo(t_params *params, t_philo *philo, pid_t *pid)
 {
 	int		i;
 
-//todo : Mandatory add eat and die mutex protect
 	i = 0;
 	params->top_time = ft_get_time();
 	while (i < params->nb_of_philo)
