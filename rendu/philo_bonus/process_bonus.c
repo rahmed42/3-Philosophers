@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/29 21:37:53 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/30 19:12:47 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,17 @@ void	*death_thread(void *arg)
 	tmp = (t_philo *)arg;
 	while (1)
 	{
-		// if (tmp->finish_eating)
-		// 	exit(0);
 		if (tmp->start_time)
 		{
 			elapsed = elapsed_ms(tmp->start_time, ft_get_time());
 			if (elapsed > tmp->params->ms_to_die)
 			{
 				tmp->elapsed_time = elapsed;
-
+				sem_wait(tmp->params->sem_eat_die);
 				display_log(tmp->params, tmp, DIED);
-				// printf("\033[1;31m%d\tdied\n", tmp->id); //!test
-				// return (NULL);
-				exit(1);
+				sem_post(tmp->params->sem_eat_die);
+				sem_eat_die_name(tmp, DESTROY);
+				exit (1);
 			}
 		}
 		usleep(100);
@@ -49,11 +47,8 @@ void	*death_thread(void *arg)
 	return (NULL);
 }
 
-void	*philo_process(void *arg)
+void	philo_process(t_philo *tmp)
 {
-	t_philo		*tmp;
-
-	tmp = (t_philo *)arg;
 	if (!tmp->start_time)
 		tmp->start_time = ft_get_time();
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
@@ -67,7 +62,4 @@ void	*philo_process(void *arg)
 		else if (tmp->state == SLEEPING)
 			thinking_state(tmp);
 	}
-	sem_post(tmp->params->sem_global);
-	// printf("\033[1;33m~~~~AFTER process ID = %d\033[0m\n", tmp->id); // !
-	return (NULL);
 }

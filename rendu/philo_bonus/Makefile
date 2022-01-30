@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2022/01/29 21:38:44 by rahmed           ###   ########.fr        #
+#    Updated: 2022/01/30 19:14:37 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,11 +20,11 @@ SRCS		=	philosophers_bonus.c \
 
 MSRC		= 	philosophers_bonus.c
 
-NB_PHILOSOPHERS		=	5
-TIME_TO_DIE_MS		=	410
-TIME_TO_EAT_MS		=	200
-TIME_TO_SLEEP_MS	=	200
-NB_EACH_PHILO_EAT	=	4
+NB_PHILOSOPHERS		=	10
+TIME_TO_DIE_MS		=	150
+TIME_TO_EAT_MS		=	60
+TIME_TO_SLEEP_MS	=	60
+NB_EACH_PHILO_EAT	=	20
 
 #ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS}
 ARG		=	${NB_PHILOSOPHERS} ${TIME_TO_DIE_MS} ${TIME_TO_EAT_MS} ${TIME_TO_SLEEP_MS} ${NB_EACH_PHILO_EAT}
