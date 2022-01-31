@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 21:43:30 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/31 14:19:06 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	main(int argc, char **argv)
 	memset(params, 0, sizeof(t_params));
 	philo = (t_philo *)malloc(sizeof(t_philo));
 	memset(philo, 0, sizeof(t_philo));
-	pid = malloc(sizeof(pid_t) * params->nb_of_philo);
+	pid = malloc(sizeof(pid_t) * atoi_lite(argv[1]));
 	memset(philo, 0, sizeof(pid_t));
 	if (!params || !philo || !pid)
 		return (0);

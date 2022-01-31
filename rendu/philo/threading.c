@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/18 17:57:44 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/30 21:27:04 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/31 14:16:10 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,12 +66,13 @@ int	starting_threads(t_params *params, t_philo *tmp_philo, int i)
 		(void *)&philo_thread, (void *)tmp_philo))
 			return (1);
 		pthread_detach(tmp_philo->thread);
+		usleep(100);
 		if (pthread_create(&(tmp_philo->death), NULL, \
 		(void *)&death_thread, (void *)tmp_philo))
 			return (1);
 		pthread_detach(tmp_philo->death);
 		i += 2;
-		usleep(500);
+		usleep(100);
 		tmp_philo = tmp_philo->next->next;
 	}
 	return (0);
@@ -99,7 +100,7 @@ void	*death_thread(void *arg)
 				return (NULL);
 			}
 		}
-		usleep(1000);
+		usleep(100);
 	}
 	return (NULL);
 }
@@ -113,6 +114,8 @@ void	*philo_thread(void *arg)
 		tmp->params->top_time = ft_get_time();
 	if (!tmp->start_time)
 		tmp->start_time = ft_get_time();
+	if (tmp->id % 2 == 0)
+		usleep(tmp->params->ms_to_eat / 2);
 	while (!tmp->died && tmp->params->valid && !tmp->finish_eating)
 	{
 		if (check_rested_philo(tmp))
