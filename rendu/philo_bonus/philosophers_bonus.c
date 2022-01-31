@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/04 17:05:22 by rahmed            #+#    #+#             */
-/*   Updated: 2022/01/31 14:19:06 by rahmed           ###   ########.fr       */
+/*   Updated: 2022/01/31 14:56:32 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,12 @@ int	main(int argc, char **argv)
 	memset(params, 0, sizeof(t_params));
 	philo = (t_philo *)malloc(sizeof(t_philo));
 	memset(philo, 0, sizeof(t_philo));
-	pid = malloc(sizeof(pid_t) * atoi_lite(argv[1]));
-	memset(philo, 0, sizeof(pid_t));
-	if (!params || !philo || !pid)
+	if (argc == 5 || argc == 6)
+	{
+		pid = malloc((sizeof(pid_t) * atoi_lite(argv[1])) + 1);
+		memset(philo, 0, sizeof(pid_t));
+	}
+	if (!params || !philo)
 		return (0);
 	sem_unlink("/print");
 	sem_unlink("/fork");
